@@ -360,6 +360,11 @@ namespace Player_Danilova
         {
 
         }
+
+        private void lblDuration_Click(object sender, EventArgs e)
+        {
+
+        }
     }
     }
 

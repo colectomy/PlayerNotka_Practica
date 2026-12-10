@@ -202,7 +202,7 @@
             // 
             // cmbSpeed
             // 
-            this.cmbSpeed.BackColor = System.Drawing.Color.White;
+            this.cmbSpeed.BackColor = System.Drawing.SystemColors.Control;
             this.cmbSpeed.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cmbSpeed.FormattingEnabled = true;
             this.cmbSpeed.Location = new System.Drawing.Point(300, 374);
@@ -235,6 +235,7 @@
             this.lblDuration.Size = new System.Drawing.Size(104, 17);
             this.lblDuration.TabIndex = 25;
             this.lblDuration.Text = "Длительность";
+            this.lblDuration.Click += new System.EventHandler(this.lblDuration_Click);
             // 
             // lblTrackName
             // 
@@ -255,7 +256,7 @@
             this.btnOpen.BackColor = System.Drawing.Color.White;
             this.btnOpen.Font = new System.Drawing.Font("Cascadia Mono", 9.75F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.btnOpen.ForeColor = System.Drawing.Color.PaleVioletRed;
-            this.btnOpen.Location = new System.Drawing.Point(15, 221);
+            this.btnOpen.Location = new System.Drawing.Point(10, 212);
             this.btnOpen.Name = "btnOpen";
             this.btnOpen.Size = new System.Drawing.Size(76, 49);
             this.btnOpen.TabIndex = 27;
@@ -308,6 +309,7 @@
             // 
             // trackProgress
             // 
+            this.trackProgress.BackColor = System.Drawing.Color.White;
             this.trackProgress.Font = new System.Drawing.Font("Cascadia Mono", 9F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.trackProgress.ForeColor = System.Drawing.Color.PaleVioletRed;
             this.trackProgress.Location = new System.Drawing.Point(12, 351);
@@ -315,7 +317,7 @@
             this.trackProgress.Size = new System.Drawing.Size(89, 44);
             this.trackProgress.TabIndex = 32;
             this.trackProgress.Text = "перейти в эквалайзер";
-            this.trackProgress.UseVisualStyleBackColor = true;
+            this.trackProgress.UseVisualStyleBackColor = false;
             this.trackProgress.Click += new System.EventHandler(this.trackProgress_Click);
             // 
             // timerVisualizer

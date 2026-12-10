@@ -46,7 +46,7 @@
             this.pictureBox1.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox1.Image")));
             this.pictureBox1.Location = new System.Drawing.Point(-3, -1);
             this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(377, 343);
+            this.pictureBox1.Size = new System.Drawing.Size(389, 356);
             this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.pictureBox1.TabIndex = 0;
             this.pictureBox1.TabStop = false;
@@ -59,7 +59,7 @@
             this.listPlaylists.ItemHeight = 20;
             this.listPlaylists.Location = new System.Drawing.Point(55, 12);
             this.listPlaylists.Name = "listPlaylists";
-            this.listPlaylists.Size = new System.Drawing.Size(319, 164);
+            this.listPlaylists.Size = new System.Drawing.Size(284, 164);
             this.listPlaylists.TabIndex = 1;
             this.listPlaylists.SelectedIndexChanged += new System.EventHandler(this.listPlaylists_SelectedIndexChanged);
             // 
@@ -70,7 +70,7 @@
             this.listTracks.ItemHeight = 20;
             this.listTracks.Location = new System.Drawing.Point(55, 182);
             this.listTracks.Name = "listTracks";
-            this.listTracks.Size = new System.Drawing.Size(319, 164);
+            this.listTracks.Size = new System.Drawing.Size(284, 164);
             this.listTracks.TabIndex = 2;
             this.listTracks.DoubleClick += new System.EventHandler(this.listTracks_DoubleClick);
             // 
@@ -109,7 +109,7 @@
             this.btnDeletePlaylist.FlatAppearance.BorderSize = 0;
             this.btnDeletePlaylist.Font = new System.Drawing.Font("Cascadia Mono", 8.25F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.btnDeletePlaylist.ForeColor = System.Drawing.Color.RosyBrown;
-            this.btnDeletePlaylist.Location = new System.Drawing.Point(345, 315);
+            this.btnDeletePlaylist.Location = new System.Drawing.Point(345, 318);
             this.btnDeletePlaylist.Name = "btnDeletePlaylist";
             this.btnDeletePlaylist.Size = new System.Drawing.Size(29, 27);
             this.btnDeletePlaylist.TabIndex = 42;
@@ -152,7 +152,7 @@
             this.btnPlayPlaylist.BackColor = System.Drawing.Color.White;
             this.btnPlayPlaylist.Font = new System.Drawing.Font("Malgun Gothic", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnPlayPlaylist.ForeColor = System.Drawing.Color.RosyBrown;
-            this.btnPlayPlaylist.Location = new System.Drawing.Point(5, 294);
+            this.btnPlayPlaylist.Location = new System.Drawing.Point(5, 307);
             this.btnPlayPlaylist.Name = "btnPlayPlaylist";
             this.btnPlayPlaylist.Size = new System.Drawing.Size(37, 39);
             this.btnPlayPlaylist.TabIndex = 45;
@@ -165,11 +165,11 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
-            this.ClientSize = new System.Drawing.Size(374, 336);
+            this.ClientSize = new System.Drawing.Size(384, 347);
+            this.Controls.Add(this.btnDeletePlaylist);
             this.Controls.Add(this.btnPlayPlaylist);
             this.Controls.Add(this.btnDeleteTrack);
             this.Controls.Add(this.btnAddTracks);
-            this.Controls.Add(this.btnDeletePlaylist);
             this.Controls.Add(this.btnCreate);
             this.Controls.Add(this.Back);
             this.Controls.Add(this.listTracks);
