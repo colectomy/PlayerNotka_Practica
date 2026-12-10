@@ -51,7 +51,7 @@
             // 
             this.cmbPresets.ForeColor = System.Drawing.Color.RosyBrown;
             this.cmbPresets.FormattingEnabled = true;
-            this.cmbPresets.Location = new System.Drawing.Point(12, 269);
+            this.cmbPresets.Location = new System.Drawing.Point(12, 278);
             this.cmbPresets.Name = "cmbPresets";
             this.cmbPresets.RightToLeft = System.Windows.Forms.RightToLeft.No;
             this.cmbPresets.Size = new System.Drawing.Size(146, 25);
