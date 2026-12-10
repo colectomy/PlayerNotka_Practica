@@ -1,0 +1,279 @@
+﻿using LibVLCSharp.Shared;
+using Microsoft.VisualBasic;
+using System.Text.Json;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.IO;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
+
+namespace Player_Danilova
+{
+    public partial class PlaylistForm : Form
+    {
+        private List<Playlist> _playlists = new List<Playlist>();
+        private const string SaveFile = "playlists.json";
+      
+        // Ссылка на главную форму, чтобы передавать ей треки
+        private PlayerNotka mainPlayer;
+
+        public PlaylistForm(PlayerNotka main)
+        {
+            InitializeComponent();
+            mainPlayer = main;
+            LoadPlaylists();
+            RefreshPlaylistList();
+        }
+
+        // ==================== ЗАГРУЗКА / СОХРАНЕНИЕ ====================
+
+        private void LoadPlaylists()
+        {
+            try
+            {
+                if (File.Exists(SaveFile))
+                {
+                    string json = File.ReadAllText(SaveFile);
+                    _playlists = JsonSerializer.Deserialize<List<Playlist>>(json) ?? new List<Playlist>();
+                }
+            }
+            catch
+            {
+                _playlists = new List<Playlist>();
+            }
+        }
+
+        private void SavePlaylists()
+        {
+            string json = JsonSerializer.Serialize(_playlists, new JsonSerializerOptions { WriteIndented = true });
+            File.WriteAllText(SaveFile, json);
+        }
+
+        // ==================== ОБНОВЛЕНИЕ СПИСКОВ ====================
+
+        private void RefreshPlaylistList()
+        {
+            listPlaylists.Items.Clear();
+            foreach (var pl in _playlists)
+            {
+                listPlaylists.Items.Add(pl);
+            }
+        }
+
+        private void RefreshTracksList()
+        {
+            listTracks.Items.Clear();
+
+            // Получаем выбранный объект напрямую
+            Playlist selected = listPlaylists.SelectedItem as Playlist;
+            if (selected == null) return;
+
+            foreach (var track in selected.Tracks)
+            {
+                listTracks.Items.Add(Path.GetFileName(track));
+            }
+        }
+
+        // ==================== КНОПКИ ====================
+
+        // Создать новый плейлист
+        private void btnCreate_Click(object sender, EventArgs e)
+        {
+            string name = Microsoft.VisualBasic.Interaction.InputBox("Название плейлиста:", "Новый плейлист", "Новый плейлист");
+
+            if (string.IsNullOrWhiteSpace(name)) return;
+
+            _playlists.Add(new Playlist { PlaylistName = name });
+            SavePlaylists();
+            RefreshPlaylistList();
+        }
+
+        // Удалить плейлист
+        private void btnDeletePlaylist_Click(object sender, EventArgs e)
+        {
+            if (listPlaylists.SelectedIndex < 0) return;
+
+            var result = MessageBox.Show("Удалить плейлист?", "Подтверждение", MessageBoxButtons.YesNo);
+            if (result == DialogResult.Yes)
+            {
+                _playlists.RemoveAt(listPlaylists.SelectedIndex);
+                SavePlaylists();
+                RefreshPlaylistList();
+                listTracks.Items.Clear();
+            }
+        }
+
+        // Добавить треки в выбранный плейлист
+        private void btnAddTracks_Click(object sender, EventArgs e)
+        {
+            if (listPlaylists.SelectedIndex < 0)
+            {
+                MessageBox.Show("Сначала выберите плейлист");
+                return;
+            }
+
+            using (OpenFileDialog dialog = new OpenFileDialog())
+            {
+                dialog.Filter = "Медиафайлы|*.mp3;*.wav;*.flac;*.ogg;*.mp4;*.avi;*.mkv|Все файлы|*.*";
+                dialog.Multiselect = true;
+
+                if (dialog.ShowDialog() == DialogResult.OK)
+                {
+                    var selected = _playlists[listPlaylists.SelectedIndex];
+                    selected.Tracks.AddRange(dialog.FileNames);
+                    SavePlaylists();
+                    RefreshTracksList();
+                }
+            }
+        }
+
+        // Удалить трек из плейлиста
+        private void btnDeleteTrack_Click(object sender, EventArgs e)
+        {
+            if (listPlaylists.SelectedIndex < 0 || listTracks.SelectedIndex < 0) return;
+
+            var selected = _playlists[listPlaylists.SelectedIndex];
+            selected.Tracks.RemoveAt(listTracks.SelectedIndex);
+            SavePlaylists();
+            RefreshTracksList();
+        }
+
+        // Воспроизвести выбранный плейлист
+      
+
+        // При выборе плейлиста показываем его треки
+        private void listPlaylists_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            RefreshTracksList();
+        }
+
+        private void btnCreate_Click_1(object sender, EventArgs e)
+        {
+            string name = Microsoft.VisualBasic.Interaction.InputBox( "Введите название нового альбома (плейлиста):","Новый альбом","Мой альбом");
+            if (string.IsNullOrWhiteSpace(name))
+                return;
+            _playlists.Add(new Playlist { PlaylistName = name });
+            SavePlaylists();
+            RefreshPlaylistList();
+        }
+
+        private void pictureBox1_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void listTracks_DoubleClick(object sender, EventArgs e)
+        {
+            Playlist selectedPlaylist = listPlaylists.SelectedItem as Playlist;
+            if (selectedPlaylist == null || listTracks.SelectedIndex < 0) return;
+
+            // Берем полный путь к треку по индексу
+            string trackPath = selectedPlaylist.Tracks[listTracks.SelectedIndex];
+
+            // Передаем один трек в плеер
+            mainPlayer.LoadPlaylist(new List<string> { trackPath });
+            this.Close();
+        }
+
+        private void btnAddTracks_Click_1(object sender, EventArgs e)
+        {
+            Playlist selected = listPlaylists.SelectedItem as Playlist;
+            if (selected == null)
+            {
+                MessageBox.Show("Сначала выберите плейлист");
+                return;
+            }
+
+            using (OpenFileDialog dialog = new OpenFileDialog())
+            {
+                dialog.Filter = "Медиафайлы|*.mp3;*.wav;*.flac;*.ogg;*.mp4;*.avi;*.mkv|Все файлы|*.*";
+                dialog.Multiselect = true;
+
+                if (dialog.ShowDialog() == DialogResult.OK)
+                {
+                    selected.Tracks.AddRange(dialog.FileNames);
+                    SavePlaylists();
+                    RefreshTracksList();
+
+                }
+            }
+        }
+
+        private void btnDeletePlaylist_Click_1(object sender, EventArgs e)
+        {
+            Playlist selected = listPlaylists.SelectedItem as Playlist;
+            if (selected == null) return;
+
+            var result = MessageBox.Show("Удалить плейлист?", "Подтверждение", MessageBoxButtons.YesNo);
+            if (result == DialogResult.Yes)
+            {
+                _playlists.Remove(selected);
+                SavePlaylists();
+                RefreshPlaylistList();
+                listTracks.Items.Clear();
+            }
+        }
+
+        private void btnPlayPlaylist_Click_1(object sender, EventArgs e)
+            {
+                Playlist selected = listPlaylists.SelectedItem as Playlist;
+                if (selected == null) return;
+
+                if (selected.Tracks.Count == 0)
+                {
+                    MessageBox.Show("В плейлисте нет треков");
+                    return;
+                }
+                mainPlayer.LoadPlaylist(selected.Tracks);
+            if (mainPlayer != null)
+            {
+                mainPlayer.Show();
+                mainPlayer.WindowState = FormWindowState.Normal;
+                mainPlayer.Activate();
+            }
+            this.Close();
+        }
+
+        private void btnDeleteTrack_Click_1(object sender, EventArgs e)
+        {
+            Playlist selected = listPlaylists.SelectedItem as Playlist;
+            if (selected == null || listTracks.SelectedIndex < 0) return;
+
+            var result = MessageBox.Show("Удалить трек?", "Подтверждение", MessageBoxButtons.YesNo);
+            if (result == DialogResult.Yes)
+            {
+                selected.Tracks.RemoveAt(listTracks.SelectedIndex);
+                SavePlaylists();
+                RefreshPlaylistList();
+                listTracks.Items.Clear();
+            }
+        }
+
+       
+
+       
+
+        private void Back_Click(object sender, EventArgs e)
+        {
+            if (mainPlayer != null)
+            {
+                mainPlayer.Show();
+            }
+            this.Close();
+        }
+
+        private void trackBarProgress_Scroll(object sender, EventArgs e)
+        {
+
+        }
+    }
+    }
+    
+
+
