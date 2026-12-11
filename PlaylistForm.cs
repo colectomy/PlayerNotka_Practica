@@ -1,6 +1,5 @@
 ﻿using LibVLCSharp.Shared;
 using Microsoft.VisualBasic;
-using System.Text.Json;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -9,30 +8,53 @@ using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Text;
+using System.Text.Json;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
+
+
 
 namespace Player_Danilova
 {
     public partial class PlaylistForm : Form
     {
+        private PlayerNotka _mainForm;
         private List<Playlist> _playlists = new List<Playlist>();
         private const string SaveFile = "playlists.json";
       
-        // Ссылка на главную форму, чтобы передавать ей треки
-        private PlayerNotka mainPlayer;
+      
 
         public PlaylistForm(PlayerNotka main)
         {
             InitializeComponent();
-            mainPlayer = main;
+            _mainForm = main;
+            this.Opacity = AppSettings.GlobalOpacity;
             LoadPlaylists();
             RefreshPlaylistList();
+
+
+            if (AppSettings.IsDarkTheme)
+            {
+                AppSettings.ApplyThemeToControls(this, true);
+                this.BackColor = Color.FromArgb(40, 40, 40);
+                this.ForeColor = Color.White;
+                if (pictureBox != null)
+                    pictureBox.Image = Properties.Resources.DarkBackground;
+            }
+            else
+            {
+                AppSettings.ApplyThemeToControls(this, false);
+                this.BackColor = Color.WhiteSmoke;
+                this.ForeColor = Color.Black;
+                if (pictureBox != null)
+                    pictureBox.Image = Properties.Resources.LightBackground;
+            }
+
+            LoadPlaylists();
+            RefreshPlaylistList();
+
         }
-
-        // ==================== ЗАГРУЗКА / СОХРАНЕНИЕ ====================
-
+      
         private void LoadPlaylists()
         {
             try
@@ -55,8 +77,6 @@ namespace Player_Danilova
             File.WriteAllText(SaveFile, json);
         }
 
-        // ==================== ОБНОВЛЕНИЕ СПИСКОВ ====================
-
         private void RefreshPlaylistList()
         {
             listPlaylists.Items.Clear();
@@ -69,8 +89,6 @@ namespace Player_Danilova
         private void RefreshTracksList()
         {
             listTracks.Items.Clear();
-
-            // Получаем выбранный объект напрямую
             Playlist selected = listPlaylists.SelectedItem as Playlist;
             if (selected == null) return;
 
@@ -80,9 +98,6 @@ namespace Player_Danilova
             }
         }
 
-        // ==================== КНОПКИ ====================
-
-        // Создать новый плейлист
         private void btnCreate_Click(object sender, EventArgs e)
         {
             string name = Microsoft.VisualBasic.Interaction.InputBox("Название плейлиста:", "Новый плейлист", "Новый плейлист");
@@ -94,7 +109,6 @@ namespace Player_Danilova
             RefreshPlaylistList();
         }
 
-        // Удалить плейлист
         private void btnDeletePlaylist_Click(object sender, EventArgs e)
         {
             if (listPlaylists.SelectedIndex < 0) return;
@@ -108,8 +122,6 @@ namespace Player_Danilova
                 listTracks.Items.Clear();
             }
         }
-
-        // Добавить треки в выбранный плейлист
         private void btnAddTracks_Click(object sender, EventArgs e)
         {
             if (listPlaylists.SelectedIndex < 0)
@@ -133,7 +145,6 @@ namespace Player_Danilova
             }
         }
 
-        // Удалить трек из плейлиста
         private void btnDeleteTrack_Click(object sender, EventArgs e)
         {
             if (listPlaylists.SelectedIndex < 0 || listTracks.SelectedIndex < 0) return;
@@ -144,10 +155,6 @@ namespace Player_Danilova
             RefreshTracksList();
         }
 
-        // Воспроизвести выбранный плейлист
-      
-
-        // При выборе плейлиста показываем его треки
         private void listPlaylists_SelectedIndexChanged(object sender, EventArgs e)
         {
             RefreshTracksList();
@@ -172,12 +179,8 @@ namespace Player_Danilova
         {
             Playlist selectedPlaylist = listPlaylists.SelectedItem as Playlist;
             if (selectedPlaylist == null || listTracks.SelectedIndex < 0) return;
-
-            // Берем полный путь к треку по индексу
             string trackPath = selectedPlaylist.Tracks[listTracks.SelectedIndex];
-
-            // Передаем один трек в плеер
-            mainPlayer.LoadPlaylist(new List<string> { trackPath });
+            _mainForm.LoadPlaylist(new List<string> { trackPath });
             this.Close();
         }
 
@@ -230,12 +233,12 @@ namespace Player_Danilova
                     MessageBox.Show("В плейлисте нет треков");
                     return;
                 }
-                mainPlayer.LoadPlaylist(selected.Tracks);
-            if (mainPlayer != null)
+            _mainForm.LoadPlaylist(selected.Tracks);
+            if (_mainForm != null)
             {
-                mainPlayer.Show();
-                mainPlayer.WindowState = FormWindowState.Normal;
-                mainPlayer.Activate();
+                _mainForm.Show();
+                _mainForm.WindowState = FormWindowState.Normal;
+                _mainForm.Activate();
             }
             this.Close();
         }
@@ -255,20 +258,42 @@ namespace Player_Danilova
             }
         }
 
-       
-
-       
-
         private void Back_Click(object sender, EventArgs e)
         {
-            if (mainPlayer != null)
+            if (_mainForm != null)
             {
-                mainPlayer.Show();
+                _mainForm.Show();
             }
             this.Close();
         }
 
         private void trackBarProgress_Scroll(object sender, EventArgs e)
+        {
+
+        }
+        public void UpdatePlaylist(bool shuffle)
+        {
+            if (_mainForm._allTracks == null || _mainForm._allTracks.Count == 0)
+                return;
+            List<string> newPlaylist = new List<string>(_mainForm._allTracks);
+            if (shuffle)
+            {
+                Random rnd = new Random();
+                for (int i = newPlaylist.Count - 1; i > 0; i--)
+                {
+                    int j = rnd.Next(i + 1);
+                    string temp = newPlaylist[i];
+                    newPlaylist[i] = newPlaylist[j];
+                    newPlaylist[j] = temp;
+                }
+            }
+
+            listTracks.DataSource = null;
+            listTracks.DataSource = newPlaylist.Select(Path.GetFileName).ToList();
+            _mainForm._currentPlaylist = newPlaylist;
+        }
+
+        private void PlaylistForm_Load(object sender, EventArgs e)
         {
 
         }

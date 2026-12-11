@@ -1,0 +1,191 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+using LibVLCSharp.Shared;
+using LibVLCSharp.WinForms;
+using System.IO;
+
+namespace Player_Danilova
+{
+    public partial class MiniPlayerForm : Form
+    {
+        private MediaPlayer mediaPlayer;
+        private PlayerNotka mainForm;
+
+        public MiniPlayerForm(PlayerNotka main)
+        {
+            InitializeComponent();
+            mainForm = main;
+            this.TopMost = true;
+            mediaPlayer = main.GetMediaPlayer();
+            main.videoView1.MediaPlayer = null;
+            videoViewMini.MediaPlayer = mediaPlayer;
+            if (AppSettings.IsDarkTheme)
+            {
+                AppSettings.ApplyThemeToControls(this, true);
+                this.BackColor = Color.FromArgb(40, 40, 40);
+                this.ForeColor = Color.White;
+                if (pictureBox != null)
+                    pictureBox.Image = Properties.Resources.DarkBackground;
+            }
+            else
+            {
+                AppSettings.ApplyThemeToControls(this, false);
+                this.BackColor = Color.WhiteSmoke;
+                this.ForeColor = Color.Black;
+                if (pictureBox != null)
+                    pictureBox.Image = Properties.Resources.LightBackground;
+            }
+
+            this.Opacity = AppSettings.GlobalOpacity;
+            this.ShowInTaskbar = true;
+            this.FormBorderStyle = FormBorderStyle.FixedSingle;
+            this.MaximizeBox = false;
+            trackVolumeMini.Minimum = 0;
+            trackVolumeMini.Maximum = 100;
+            if (mediaPlayer != null)
+            {
+                trackVolumeMini.Value = mediaPlayer.Volume;
+            }
+            trackVolumeMini.Scroll += (sender, e) =>
+            {
+                if (mediaPlayer != null)
+                {
+                    mediaPlayer.Volume = trackVolumeMini.Value;
+                }
+            };
+            trackBarMini.Maximum = 1000;
+            if (miniUpdateTimer != null)
+            {
+                miniUpdateTimer.Interval = 1000;
+                miniUpdateTimer.Tick += miniUpdateTimer_Tick;
+                miniUpdateTimer.Start();
+            }
+        }
+
+        public void UpdateTrackName(string name)
+        {
+            lblTrackNameMini.Text = name;
+        }
+        public void UpdateCover(Image cover)
+        {
+            if (videoViewMini != null && cover != null)
+            {
+                videoViewMini.BackgroundImage = cover;
+                videoViewMini.BackgroundImageLayout = ImageLayout.Zoom;
+            }
+        }
+        public void ClearCover()
+        {
+            if (videoViewMini != null)
+            {
+                videoViewMini.BackgroundImage = null;
+            }
+        }
+
+        private void btnInfoMini_Click(object sender, EventArgs e)
+        {
+            if (mainForm != null)
+            {
+                mainForm.btnInfo_Click(null, null);
+            }
+        }
+        private void propertiesMini_Click(object sender, EventArgs e)
+        {
+            if (mainForm != null)
+            {
+                videoViewMini.MediaPlayer = null;
+                mainForm.videoView1.MediaPlayer = null;
+                mainForm.videoView1.MediaPlayer = mediaPlayer;
+                mainForm.videoView1.BackgroundImage = null;
+
+                mainForm.Show();
+                mainForm.WindowState = FormWindowState.Normal;
+                mainForm.Activate();
+            }
+            this.Close();
+        }
+
+        private void PlayMini_Click(object sender, EventArgs e)
+        {
+            if (mediaPlayer.IsPlaying)
+                mediaPlayer.Pause();
+            else
+                mediaPlayer.Play();
+        }
+
+        public void btnNextMini_Click(object sender, EventArgs e)
+        {
+            mainForm.btnNext_Click(null, null);
+        }
+        public void btnPreviousMini_Click(object sender, EventArgs e)
+        {
+            mainForm.btnPrevious_Click(null, null);
+        }
+
+        public void btnOpenMini_Click(object sender, EventArgs e)
+        {
+            mainForm.btnOpen_Click(null, null);
+        }
+
+        private void btnMuteMini_Click(object sender, EventArgs e)
+        {
+            mediaPlayer.Mute = !mediaPlayer.Mute;
+        }
+        protected override void OnFormClosing(FormClosingEventArgs e)
+        {
+            if (mainForm != null)
+            {
+                videoViewMini.MediaPlayer = null;
+                mainForm.videoView1.MediaPlayer = null;
+                mainForm.videoView1.MediaPlayer = mediaPlayer;
+                mainForm.videoView1.BackgroundImage = null;
+                mainForm.Show();
+            }
+            base.OnFormClosing(e);
+        }
+
+        private void pictureBox_Click(object sender, EventArgs e) { }
+        private void videoViewMini_Click(object sender, EventArgs e) { }
+        private void MiniPlayerForm_Load(object sender, EventArgs e) { }
+
+        private void trackBarMini_Scroll(object sender, EventArgs e)
+        {
+            if (mediaPlayer != null && mediaPlayer.Length > 0)
+            {
+                long newTime = (long)((double)trackBarMini.Value / trackBarMini.Maximum * mediaPlayer.Length);
+                mediaPlayer.Time = newTime;
+            }
+        }
+
+        private void miniUpdateTimer_Tick(object sender, EventArgs e)
+        {
+            if (mediaPlayer != null && mediaPlayer.IsPlaying && mediaPlayer.Length > 0)
+            {
+                int progress = (int)((double)mediaPlayer.Time / mediaPlayer.Length * trackBarMini.Maximum);
+
+                if (progress >= trackBarMini.Minimum && progress <= trackBarMini.Maximum)
+                {
+                    trackBarMini.Value = progress;
+                }
+            }
+        }
+        public bool GetRepeatState()
+        {
+            return cmbRepeatMini.Checked;
+        }
+        private void cmbRepeatMini_CheckedChanged(object sender, EventArgs e)
+        {
+            if (mainForm != null)
+            {
+                mainForm.cmbRepeat.Checked = cmbRepeatMini.Checked;
+            }
+        }
+    }
+}

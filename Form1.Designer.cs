@@ -1,16 +1,11 @@
-﻿namespace Player_Danilova
+﻿using LibVLCSharp.Shared;
+
+namespace Player_Danilova
 {
     partial class PlayerNotka
     {
-        /// <summary>
-        /// Обязательная переменная конструктора.
-        /// </summary>
         private System.ComponentModel.IContainer components = null;
 
-        /// <summary>
-        /// Освободить все используемые ресурсы.
-        /// </summary>
-        /// <param name="disposing">истинно, если управляемый ресурс должен быть удален; иначе ложно.</param>
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
@@ -22,15 +17,10 @@
 
         #region Код, автоматически созданный конструктором форм Windows
 
-        /// <summary>
-        /// Требуемый метод для поддержки конструктора — не изменяйте 
-        /// содержимое этого метода с помощью редактора кода.
-        /// </summary>
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(PlayerNotka));
-            this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.btnMute = new System.Windows.Forms.Button();
             this.Playlist = new System.Windows.Forms.Button();
             this.properties = new System.Windows.Forms.Button();
@@ -48,34 +38,30 @@
             this.btnOpen = new System.Windows.Forms.Button();
             this.btnPause = new System.Windows.Forms.Button();
             this.Volume = new System.Windows.Forms.Label();
-            this.updateTimer = new System.Windows.Forms.Timer(this.components);
             this.trackBarProgress = new System.Windows.Forms.TrackBar();
             this.trackProgress = new System.Windows.Forms.Button();
             this.timerVisualizer = new System.Windows.Forms.Timer(this.components);
-            this.pictureBoxVisualizer = new System.Windows.Forms.PictureBox();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
+            this.lblSleepTime = new System.Windows.Forms.Label();
+            this.sleepTimer = new System.Windows.Forms.Timer(this.components);
+            this.updateTimer = new System.Windows.Forms.Timer(this.components);
+            this.btnInfo = new System.Windows.Forms.Button();
+            this.timer_Progress_ = new System.Windows.Forms.Timer(this.components);
+            this.videoView2 = new LibVLCSharp.WinForms.VideoView();
+            this.pictureBox1 = new System.Windows.Forms.PictureBox();
+            this.btnStepForward = new System.Windows.Forms.Button();
+            this.btnStepBackward = new System.Windows.Forms.Button();
+            this.fade_Timer = new System.Windows.Forms.Timer(this.components);
             ((System.ComponentModel.ISupportInitialize)(this.videoView1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.trackVolume)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.trackBarProgress)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBoxVisualizer)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.videoView2)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
-            // 
-            // pictureBox1
-            // 
-            this.pictureBox1.BackColor = System.Drawing.Color.White;
-            this.pictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.pictureBox1.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pictureBox1.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox1.Image")));
-            this.pictureBox1.Location = new System.Drawing.Point(0, 0);
-            this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(690, 408);
-            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-            this.pictureBox1.TabIndex = 1;
-            this.pictureBox1.TabStop = false;
-            this.pictureBox1.Click += new System.EventHandler(this.pictureBox1_Click);
             // 
             // btnMute
             // 
+            this.btnMute.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.btnMute.BackColor = System.Drawing.Color.White;
             this.btnMute.Font = new System.Drawing.Font("Malgun Gothic", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnMute.ForeColor = System.Drawing.Color.RosyBrown;
@@ -103,6 +89,8 @@
             // 
             // properties
             // 
+            this.properties.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.properties.BackColor = System.Drawing.Color.White;
             this.properties.Font = new System.Drawing.Font("Malgun Gothic", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.properties.ForeColor = System.Drawing.Color.RosyBrown;
@@ -112,28 +100,33 @@
             this.properties.TabIndex = 13;
             this.properties.Text = "≡";
             this.properties.UseVisualStyleBackColor = false;
+            this.properties.Click += new System.EventHandler(this.properties_Click);
             // 
             // btnPrevious
             // 
+            this.btnPrevious.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.btnPrevious.BackColor = System.Drawing.Color.White;
-            this.btnPrevious.Font = new System.Drawing.Font("Sitka Subheading", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnPrevious.Font = new System.Drawing.Font("Sitka Subheading", 14.25F, System.Drawing.FontStyle.Bold);
             this.btnPrevious.ForeColor = System.Drawing.Color.RosyBrown;
-            this.btnPrevious.Location = new System.Drawing.Point(257, 329);
+            this.btnPrevious.Location = new System.Drawing.Point(203, 354);
             this.btnPrevious.Name = "btnPrevious";
-            this.btnPrevious.Size = new System.Drawing.Size(49, 39);
+            this.btnPrevious.Size = new System.Drawing.Size(41, 32);
             this.btnPrevious.TabIndex = 12;
-            this.btnPrevious.Text = "⊴";
+            this.btnPrevious.Text = " ⊴";
             this.btnPrevious.UseVisualStyleBackColor = false;
             this.btnPrevious.Click += new System.EventHandler(this.btnPrevious_Click);
             // 
             // btnNext
             // 
+            this.btnNext.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.btnNext.BackColor = System.Drawing.Color.White;
-            this.btnNext.Font = new System.Drawing.Font("Sitka Subheading", 14.25F, System.Drawing.FontStyle.Bold);
+            this.btnNext.Font = new System.Drawing.Font("Sitka Subheading", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.btnNext.ForeColor = System.Drawing.Color.RosyBrown;
-            this.btnNext.Location = new System.Drawing.Point(406, 329);
+            this.btnNext.Location = new System.Drawing.Point(469, 354);
             this.btnNext.Name = "btnNext";
-            this.btnNext.Size = new System.Drawing.Size(49, 39);
+            this.btnNext.Size = new System.Drawing.Size(41, 32);
             this.btnNext.TabIndex = 11;
             this.btnNext.Text = "⊵";
             this.btnNext.UseVisualStyleBackColor = false;
@@ -141,12 +134,14 @@
             // 
             // Play
             // 
+            this.Play.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.Play.BackColor = System.Drawing.Color.White;
-            this.Play.Font = new System.Drawing.Font("Malgun Gothic", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.Play.Font = new System.Drawing.Font("Malgun Gothic", 20.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Play.ForeColor = System.Drawing.Color.RosyBrown;
-            this.Play.Location = new System.Drawing.Point(311, 304);
+            this.Play.Location = new System.Drawing.Point(312, 316);
             this.Play.Name = "Play";
-            this.Play.Size = new System.Drawing.Size(89, 44);
+            this.Play.Size = new System.Drawing.Size(88, 44);
             this.Play.TabIndex = 10;
             this.Play.Text = "➤";
             this.Play.UseVisualStyleBackColor = false;
@@ -157,16 +152,18 @@
             this.videoView1.BackColor = System.Drawing.SystemColors.Control;
             this.videoView1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.videoView1.ForeColor = System.Drawing.Color.Transparent;
-            this.videoView1.Location = new System.Drawing.Point(109, -2);
+            this.videoView1.Location = new System.Drawing.Point(109, 12);
             this.videoView1.MediaPlayer = null;
             this.videoView1.Name = "videoView1";
-            this.videoView1.Size = new System.Drawing.Size(499, 281);
+            this.videoView1.Size = new System.Drawing.Size(499, 267);
             this.videoView1.TabIndex = 18;
             this.videoView1.Text = "Видео";
             this.videoView1.Click += new System.EventHandler(this.videoView1_Click);
             // 
             // trackVolume
             // 
+            this.trackVolume.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.trackVolume.AutoSize = false;
             this.trackVolume.BackColor = System.Drawing.Color.Pink;
             this.trackVolume.Location = new System.Drawing.Point(635, 158);
@@ -178,59 +175,66 @@
             // 
             // chkShuffle
             // 
-            this.chkShuffle.AutoSize = true;
-            this.chkShuffle.Font = new System.Drawing.Font("Cascadia Mono", 9F, System.Drawing.FontStyle.Italic);
-            this.chkShuffle.Location = new System.Drawing.Point(434, 375);
+            this.chkShuffle.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.chkShuffle.Font = new System.Drawing.Font("Cascadia Mono", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.chkShuffle.Location = new System.Drawing.Point(417, 374);
             this.chkShuffle.Name = "chkShuffle";
-            this.chkShuffle.Size = new System.Drawing.Size(145, 20);
+            this.chkShuffle.Size = new System.Drawing.Size(46, 26);
             this.chkShuffle.TabIndex = 21;
-            this.chkShuffle.Text = "Случайный порядок";
+            this.chkShuffle.Text = "🔀";
             this.chkShuffle.UseVisualStyleBackColor = true;
             this.chkShuffle.CheckedChanged += new System.EventHandler(this.chkShuffle_CheckedChanged);
             // 
             // cmbRepeat
             // 
-            this.cmbRepeat.AutoSize = true;
-            this.cmbRepeat.Font = new System.Drawing.Font("Cascadia Mono", 9F, System.Drawing.FontStyle.Italic);
-            this.cmbRepeat.Location = new System.Drawing.Point(170, 375);
+            this.cmbRepeat.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.cmbRepeat.Font = new System.Drawing.Font("Cascadia Mono", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.cmbRepeat.Location = new System.Drawing.Point(250, 374);
             this.cmbRepeat.Name = "cmbRepeat";
-            this.cmbRepeat.Size = new System.Drawing.Size(117, 20);
+            this.cmbRepeat.Size = new System.Drawing.Size(46, 27);
             this.cmbRepeat.TabIndex = 22;
-            this.cmbRepeat.Text = "Режим повтора";
+            this.cmbRepeat.Text = "🔁";
             this.cmbRepeat.UseVisualStyleBackColor = true;
             this.cmbRepeat.CheckedChanged += new System.EventHandler(this.cmbRepeat_CheckedChanged);
             // 
             // cmbSpeed
             // 
+            this.cmbSpeed.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.cmbSpeed.BackColor = System.Drawing.SystemColors.Control;
             this.cmbSpeed.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cmbSpeed.FormattingEnabled = true;
-            this.cmbSpeed.Location = new System.Drawing.Point(300, 374);
+            this.cmbSpeed.Location = new System.Drawing.Point(302, 374);
             this.cmbSpeed.Name = "cmbSpeed";
-            this.cmbSpeed.Size = new System.Drawing.Size(100, 21);
+            this.cmbSpeed.Size = new System.Drawing.Size(109, 21);
             this.cmbSpeed.TabIndex = 23;
             this.cmbSpeed.SelectedIndexChanged += new System.EventHandler(this.cmbSpeed_SelectedIndexChanged_1);
             // 
             // lblCurrentTime
             // 
-            this.lblCurrentTime.AutoSize = true;
+            this.lblCurrentTime.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.lblCurrentTime.BackColor = System.Drawing.Color.White;
             this.lblCurrentTime.Font = new System.Drawing.Font("Cascadia Mono", 9.75F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.lblCurrentTime.ForeColor = System.Drawing.Color.RosyBrown;
-            this.lblCurrentTime.Location = new System.Drawing.Point(106, 304);
+            this.lblCurrentTime.Location = new System.Drawing.Point(109, 300);
             this.lblCurrentTime.Name = "lblCurrentTime";
-            this.lblCurrentTime.Size = new System.Drawing.Size(112, 17);
+            this.lblCurrentTime.Size = new System.Drawing.Size(115, 17);
             this.lblCurrentTime.TabIndex = 24;
             this.lblCurrentTime.Text = "Текущее время";
             this.lblCurrentTime.Click += new System.EventHandler(this.lblCurrentTime_Click);
             // 
             // lblDuration
             // 
+            this.lblDuration.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.lblDuration.AutoSize = true;
             this.lblDuration.BackColor = System.Drawing.Color.White;
             this.lblDuration.Font = new System.Drawing.Font("Cascadia Mono", 9.75F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.lblDuration.ForeColor = System.Drawing.Color.RosyBrown;
-            this.lblDuration.Location = new System.Drawing.Point(514, 304);
+            this.lblDuration.Location = new System.Drawing.Point(513, 300);
             this.lblDuration.Name = "lblDuration";
             this.lblDuration.Size = new System.Drawing.Size(104, 17);
             this.lblDuration.TabIndex = 25;
@@ -239,6 +243,8 @@
             // 
             // lblTrackName
             // 
+            this.lblTrackName.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.lblTrackName.BackColor = System.Drawing.Color.White;
             this.lblTrackName.Cursor = System.Windows.Forms.Cursors.Default;
             this.lblTrackName.Font = new System.Drawing.Font("Cascadia Mono", 8.25F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
@@ -253,6 +259,8 @@
             // 
             // btnOpen
             // 
+            this.btnOpen.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.btnOpen.BackColor = System.Drawing.Color.White;
             this.btnOpen.Font = new System.Drawing.Font("Cascadia Mono", 9.75F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.btnOpen.ForeColor = System.Drawing.Color.PaleVioletRed;
@@ -266,10 +274,12 @@
             // 
             // btnPause
             // 
+            this.btnPause.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.btnPause.BackColor = System.Drawing.Color.White;
             this.btnPause.Font = new System.Drawing.Font("Malgun Gothic", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnPause.ForeColor = System.Drawing.Color.RosyBrown;
-            this.btnPause.Location = new System.Drawing.Point(489, 339);
+            this.btnPause.Location = new System.Drawing.Point(546, 329);
             this.btnPause.Name = "btnPause";
             this.btnPause.Size = new System.Drawing.Size(43, 31);
             this.btnPause.TabIndex = 28;
@@ -280,6 +290,8 @@
             // 
             // Volume
             // 
+            this.Volume.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.Volume.BackColor = System.Drawing.Color.White;
             this.Volume.Font = new System.Drawing.Font("Cascadia Mono", 8.25F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.Volume.ForeColor = System.Drawing.Color.RosyBrown;
@@ -290,13 +302,10 @@
             this.Volume.Text = "Громкость";
             this.Volume.Click += new System.EventHandler(this.Volume_Click);
             // 
-            // updateTimer
-            // 
-            this.updateTimer.Interval = 1000;
-            this.updateTimer.Tick += new System.EventHandler(this.timerProgress);
-            // 
             // trackBarProgress
             // 
+            this.trackBarProgress.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.trackBarProgress.AutoSize = false;
             this.trackBarProgress.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(192)))), ((int)(((byte)(192)))));
             this.trackBarProgress.Location = new System.Drawing.Point(109, 276);
@@ -304,8 +313,11 @@
             this.trackBarProgress.Name = "trackBarProgress";
             this.trackBarProgress.Size = new System.Drawing.Size(499, 25);
             this.trackBarProgress.TabIndex = 31;
+            this.trackBarProgress.TickFrequency = 100;
             this.trackBarProgress.TickStyle = System.Windows.Forms.TickStyle.None;
             this.trackBarProgress.Scroll += new System.EventHandler(this.trackBarProgress_Scroll);
+            this.trackBarProgress.MouseLeave += new System.EventHandler(this.trackBarProgress_MouseLeave);
+            this.trackBarProgress.MouseMove += new System.Windows.Forms.MouseEventHandler(this.trackBarProgress_MouseMove);
             // 
             // trackProgress
             // 
@@ -322,18 +334,111 @@
             // 
             // timerVisualizer
             // 
-            this.timerVisualizer.Interval = 50;
             this.timerVisualizer.Tick += new System.EventHandler(this.timerVisualizer_Tick);
             // 
-            // pictureBoxVisualizer
+            // lblSleepTime
             // 
-            this.pictureBoxVisualizer.BackColor = System.Drawing.SystemColors.Control;
-            this.pictureBoxVisualizer.Location = new System.Drawing.Point(-1, -2);
-            this.pictureBoxVisualizer.Name = "pictureBoxVisualizer";
-            this.pictureBoxVisualizer.Size = new System.Drawing.Size(692, 414);
-            this.pictureBoxVisualizer.TabIndex = 33;
-            this.pictureBoxVisualizer.TabStop = false;
-            this.pictureBoxVisualizer.Click += new System.EventHandler(this.pictureBoxVisualizer_Click);
+            this.lblSleepTime.BackColor = System.Drawing.Color.White;
+            this.lblSleepTime.Font = new System.Drawing.Font("Cascadia Mono", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.lblSleepTime.ForeColor = System.Drawing.Color.RosyBrown;
+            this.lblSleepTime.Location = new System.Drawing.Point(606, 363);
+            this.lblSleepTime.Name = "lblSleepTime";
+            this.lblSleepTime.Size = new System.Drawing.Size(85, 32);
+            this.lblSleepTime.TabIndex = 34;
+            this.lblSleepTime.Text = "До включения сна:";
+            this.lblSleepTime.Click += new System.EventHandler(this.lblSleepTime_Click);
+            // 
+            // sleepTimer
+            // 
+            this.sleepTimer.Enabled = true;
+            this.sleepTimer.Interval = 1000;
+            this.sleepTimer.Tick += new System.EventHandler(this.sleepTimer_Tick_1);
+            // 
+            // updateTimer
+            // 
+            this.updateTimer.Interval = 1000;
+            this.updateTimer.Tick += new System.EventHandler(this.updateTimer_Tick);
+            // 
+            // btnInfo
+            // 
+            this.btnInfo.BackColor = System.Drawing.Color.White;
+            this.btnInfo.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnInfo.ForeColor = System.Drawing.Color.RosyBrown;
+            this.btnInfo.Location = new System.Drawing.Point(609, 12);
+            this.btnInfo.Name = "btnInfo";
+            this.btnInfo.Size = new System.Drawing.Size(31, 35);
+            this.btnInfo.TabIndex = 35;
+            this.btnInfo.Text = "⋮";
+            this.btnInfo.UseVisualStyleBackColor = false;
+            this.btnInfo.Click += new System.EventHandler(this.btnInfo_Click);
+            // 
+            // timer_Progress_
+            // 
+            this.timer_Progress_.Enabled = true;
+            this.timer_Progress_.Interval = 1000;
+            this.timer_Progress_.Tick += new System.EventHandler(this.timer_Progress_Tick);
+            // 
+            // videoView2
+            // 
+            this.videoView2.BackColor = System.Drawing.SystemColors.Control;
+            this.videoView2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.videoView2.ForeColor = System.Drawing.Color.Transparent;
+            this.videoView2.Location = new System.Drawing.Point(78, 12);
+            this.videoView2.MediaPlayer = null;
+            this.videoView2.Name = "videoView2";
+            this.videoView2.Size = new System.Drawing.Size(251, 168);
+            this.videoView2.TabIndex = 37;
+            this.videoView2.Click += new System.EventHandler(this.videoView2_Click);
+            // 
+            // pictureBox1
+            // 
+            this.pictureBox1.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.pictureBox1.BackColor = System.Drawing.Color.White;
+            this.pictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.pictureBox1.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox1.Image")));
+            this.pictureBox1.Location = new System.Drawing.Point(0, 0);
+            this.pictureBox1.Name = "pictureBox1";
+            this.pictureBox1.Size = new System.Drawing.Size(690, 408);
+            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.pictureBox1.TabIndex = 1;
+            this.pictureBox1.TabStop = false;
+            this.pictureBox1.Click += new System.EventHandler(this.pictureBox1_Click);
+            // 
+            // btnStepForward
+            // 
+            this.btnStepForward.BackColor = System.Drawing.Color.White;
+            this.btnStepForward.Font = new System.Drawing.Font("Sitka Subheading", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.btnStepForward.ForeColor = System.Drawing.Color.RosyBrown;
+            this.btnStepForward.Location = new System.Drawing.Point(417, 330);
+            this.btnStepForward.Name = "btnStepForward";
+            this.btnStepForward.Size = new System.Drawing.Size(46, 30);
+            this.btnStepForward.TabIndex = 36;
+            this.btnStepForward.Text = "▷▷";
+            this.btnStepForward.TextAlign = System.Drawing.ContentAlignment.TopCenter;
+            this.btnStepForward.UseVisualStyleBackColor = false;
+            this.btnStepForward.Click += new System.EventHandler(this.btnStepForward_Click);
+            // 
+            // btnStepBackward
+            // 
+            this.btnStepBackward.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnStepBackward.BackColor = System.Drawing.Color.White;
+            this.btnStepBackward.Font = new System.Drawing.Font("Sitka Subheading", 11.25F, System.Drawing.FontStyle.Bold);
+            this.btnStepBackward.ForeColor = System.Drawing.Color.RosyBrown;
+            this.btnStepBackward.Location = new System.Drawing.Point(250, 329);
+            this.btnStepBackward.Name = "btnStepBackward";
+            this.btnStepBackward.Size = new System.Drawing.Size(46, 31);
+            this.btnStepBackward.TabIndex = 37;
+            this.btnStepBackward.Text = "◁◁";
+            this.btnStepBackward.TextAlign = System.Drawing.ContentAlignment.TopCenter;
+            this.btnStepBackward.UseVisualStyleBackColor = false;
+            this.btnStepBackward.Click += new System.EventHandler(this.btnStepBackward_Click);
+            // 
+            // fade_Timer
+            // 
+            this.fade_Timer.Interval = 50;
+            this.fade_Timer.Tick += new System.EventHandler(this.fade_Timer_Tick);
             // 
             // PlayerNotka
             // 
@@ -341,6 +446,11 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(192)))), ((int)(((byte)(192)))));
             this.ClientSize = new System.Drawing.Size(690, 408);
+            this.Controls.Add(this.btnStepBackward);
+            this.Controls.Add(this.btnStepForward);
+            this.Controls.Add(this.videoView1);
+            this.Controls.Add(this.btnInfo);
+            this.Controls.Add(this.lblSleepTime);
             this.Controls.Add(this.properties);
             this.Controls.Add(this.Playlist);
             this.Controls.Add(this.lblTrackName);
@@ -355,54 +465,57 @@
             this.Controls.Add(this.lblDuration);
             this.Controls.Add(this.lblCurrentTime);
             this.Controls.Add(this.trackBarProgress);
-            this.Controls.Add(this.videoView1);
             this.Controls.Add(this.Volume);
             this.Controls.Add(this.trackVolume);
             this.Controls.Add(this.btnMute);
             this.Controls.Add(this.btnNext);
             this.Controls.Add(this.pictureBox1);
-            this.Controls.Add(this.pictureBoxVisualizer);
             this.Font = new System.Drawing.Font("Malgun Gothic", 8.25F);
             this.ForeColor = System.Drawing.Color.White;
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Name = "PlayerNotka";
             this.Text = "PlayerNotka";
             this.Load += new System.EventHandler(this.PlayerNotka_Load);
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.videoView1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.trackVolume)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.trackBarProgress)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBoxVisualizer)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.videoView2)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
         }
 
         #endregion
-
-        private System.Windows.Forms.PictureBox pictureBox1;
         private System.Windows.Forms.Button btnMute;
         private System.Windows.Forms.Button Playlist;
-        private System.Windows.Forms.Button properties;
-        private System.Windows.Forms.Button btnPrevious;
-        private System.Windows.Forms.Button btnNext;
         private System.Windows.Forms.Button Play;
-        private LibVLCSharp.WinForms.VideoView videoView1;
         private System.Windows.Forms.TrackBar trackVolume;
         private System.Windows.Forms.CheckBox chkShuffle;
-        private System.Windows.Forms.CheckBox cmbRepeat;
         private System.Windows.Forms.ComboBox cmbSpeed;
         private System.Windows.Forms.Label lblCurrentTime;
         private System.Windows.Forms.Label lblDuration;
         private System.Windows.Forms.Label lblTrackName;
-        private System.Windows.Forms.Button btnOpen;
         private System.Windows.Forms.Button btnPause;
         private System.Windows.Forms.Label Volume;
-        private System.Windows.Forms.Timer updateTimer;
         private System.Windows.Forms.TrackBar trackBarProgress;
         private System.Windows.Forms.Button trackProgress;
-        private System.Windows.Forms.Timer timerVisualizer;
-        private System.Windows.Forms.PictureBox pictureBoxVisualizer;
+        private System.Windows.Forms.Label lblSleepTime;
+        public System.Windows.Forms.Timer sleepTimer;
+        public System.Windows.Forms.PictureBox pictureBox1;
+        public System.Windows.Forms.Button btnInfo;
+        public System.Windows.Forms.Timer timerVisualizer;
+        public System.Windows.Forms.Timer updateTimer;
+        public System.Windows.Forms.Timer timer_Progress_;
+        private LibVLCSharp.WinForms.VideoView videoView2;
+        public LibVLCSharp.WinForms.VideoView videoView1;
+        public System.Windows.Forms.Button properties;
+        public System.Windows.Forms.Button btnPrevious;
+        public System.Windows.Forms.Button btnNext;
+        public System.Windows.Forms.Button btnOpen;
+        public System.Windows.Forms.Button btnStepForward;
+        public System.Windows.Forms.Button btnStepBackward;
+        private System.Windows.Forms.Timer fade_Timer;
+        public System.Windows.Forms.CheckBox cmbRepeat;
     }
 }
-

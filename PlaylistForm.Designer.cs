@@ -1,5 +1,6 @@
 ﻿namespace Player_Danilova
 {
+
     partial class PlaylistForm
     {
         /// <summary>
@@ -19,6 +20,8 @@
             }
             base.Dispose(disposing);
         }
+        public PlaylistForm()
+        { InitializeComponent(); }
 
         #region Windows Form Designer generated code
 
@@ -29,7 +32,7 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(PlaylistForm));
-            this.pictureBox1 = new System.Windows.Forms.PictureBox();
+            this.pictureBox = new System.Windows.Forms.PictureBox();
             this.listPlaylists = new System.Windows.Forms.ListBox();
             this.listTracks = new System.Windows.Forms.ListBox();
             this.Back = new System.Windows.Forms.Button();
@@ -38,39 +41,41 @@
             this.btnAddTracks = new System.Windows.Forms.Button();
             this.btnDeleteTrack = new System.Windows.Forms.Button();
             this.btnPlayPlaylist = new System.Windows.Forms.Button();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox)).BeginInit();
             this.SuspendLayout();
             // 
-            // pictureBox1
+            // pictureBox
             // 
-            this.pictureBox1.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox1.Image")));
-            this.pictureBox1.Location = new System.Drawing.Point(-3, -1);
-            this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(389, 356);
-            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-            this.pictureBox1.TabIndex = 0;
-            this.pictureBox1.TabStop = false;
-            this.pictureBox1.Click += new System.EventHandler(this.pictureBox1_Click);
+            this.pictureBox.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox.Image")));
+            this.pictureBox.Location = new System.Drawing.Point(-3, -1);
+            this.pictureBox.Name = "pictureBox";
+            this.pictureBox.Size = new System.Drawing.Size(389, 356);
+            this.pictureBox.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.pictureBox.TabIndex = 0;
+            this.pictureBox.TabStop = false;
+            this.pictureBox.Click += new System.EventHandler(this.pictureBox1_Click);
             // 
             // listPlaylists
             // 
-            this.listPlaylists.Font = new System.Drawing.Font("Malgun Gothic", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.listPlaylists.Font = new System.Drawing.Font("Malgun Gothic", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.listPlaylists.ForeColor = System.Drawing.Color.IndianRed;
             this.listPlaylists.FormattingEnabled = true;
-            this.listPlaylists.ItemHeight = 20;
+            this.listPlaylists.ItemHeight = 25;
             this.listPlaylists.Location = new System.Drawing.Point(55, 12);
             this.listPlaylists.Name = "listPlaylists";
-            this.listPlaylists.Size = new System.Drawing.Size(284, 164);
+            this.listPlaylists.Size = new System.Drawing.Size(284, 154);
             this.listPlaylists.TabIndex = 1;
             this.listPlaylists.SelectedIndexChanged += new System.EventHandler(this.listPlaylists_SelectedIndexChanged);
             // 
             // listTracks
             // 
-            this.listTracks.Font = new System.Drawing.Font("Malgun Gothic", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.listTracks.Font = new System.Drawing.Font("Malgun Gothic", 14.25F, System.Drawing.FontStyle.Bold);
+            this.listTracks.ForeColor = System.Drawing.Color.IndianRed;
             this.listTracks.FormattingEnabled = true;
-            this.listTracks.ItemHeight = 20;
+            this.listTracks.ItemHeight = 25;
             this.listTracks.Location = new System.Drawing.Point(55, 182);
             this.listTracks.Name = "listTracks";
-            this.listTracks.Size = new System.Drawing.Size(284, 164);
+            this.listTracks.Size = new System.Drawing.Size(284, 154);
             this.listTracks.TabIndex = 2;
             this.listTracks.DoubleClick += new System.EventHandler(this.listTracks_DoubleClick);
             // 
@@ -174,18 +179,17 @@
             this.Controls.Add(this.Back);
             this.Controls.Add(this.listTracks);
             this.Controls.Add(this.listPlaylists);
-            this.Controls.Add(this.pictureBox1);
+            this.Controls.Add(this.pictureBox);
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Name = "PlaylistForm";
             this.Text = "PlaylistForm";
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
+            this.Load += new System.EventHandler(this.PlaylistForm_Load);
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox)).EndInit();
             this.ResumeLayout(false);
 
         }
 
         #endregion
-
-        private System.Windows.Forms.PictureBox pictureBox1;
         private System.Windows.Forms.ListBox listPlaylists;
         private System.Windows.Forms.ListBox listTracks;
         private System.Windows.Forms.Button Back;
@@ -194,5 +198,6 @@
         private System.Windows.Forms.Button btnAddTracks;
         private System.Windows.Forms.Button btnDeleteTrack;
         private System.Windows.Forms.Button btnPlayPlaylist;
+        public System.Windows.Forms.PictureBox pictureBox;
     }
 }

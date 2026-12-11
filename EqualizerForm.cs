@@ -1,14 +1,16 @@
-﻿using System;
+﻿using LibVLCSharp.Shared;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.IO;
 using System.Linq;
 using System.Text;
+using System.Text.Json;
 using System.Threading.Tasks;
-using LibVLCSharp.Shared;
 using System.Windows.Forms;
-
+using static Player_Danilova.PlaylistForm;
 namespace Player_Danilova
 {
     public partial class EqualizerForm : Form
@@ -17,47 +19,62 @@ namespace Player_Danilova
         private Equalizer currentEq;
         private TrackBar[] bandSliders;
 
+
         public EqualizerForm(MediaPlayer player)
         {
-            mediaPlayer = player;
-            currentEq = new Equalizer();
             InitializeComponent();
+            currentEq = new Equalizer();
+            mediaPlayer = player;         
+            this.Opacity = AppSettings.GlobalOpacity;
+            if (AppSettings.IsDarkTheme)
+            {
+                AppSettings.ApplyThemeToControls(this, true);
+                this.BackColor = Color.FromArgb(40, 40, 40);
+                this.ForeColor = Color.White;
+                if (pictureBox3 != null) pictureBox3.Image = Properties.Resources.DarkBackground;
+            }
+            else
+            {
+                AppSettings.ApplyThemeToControls(this, false);
+                this.BackColor = Color.WhiteSmoke;
+                this.ForeColor = Color.Black;
+                if (pictureBox3 != null) pictureBox3.Image = Properties.Resources.LightBackground;
+            }
+            
+            InitializeEqualizerUI();
             LoadPresets();
-
         }
-
         private void EqualizerForm_Load(object sender, EventArgs e)
         {
             InitializeEqualizerUI();
+            LoadEqualizerSettings();
         }
         private void InitializeEqualizerUI()
         {
             bandSliders = new TrackBar[currentEq.BandCount];
             panel1.Controls.Clear();
             int startX = 10;
-                for (int i = 0; i < currentEq.BandCount; i++)
-                {
-                    TrackBar tb = new TrackBar();
-                    tb.Minimum = -20;
-                    tb.Maximum = 20;
-                    tb.Value = 0;
-                    tb.TickFrequency = 5;
-                    tb.Orientation = Orientation.Vertical;
-                    tb.Height = panel1.Height - 40; 
-                    tb.Width = 35; 
-                    tb.Location = new System.Drawing.Point(startX + (i * 40), 5); 
-                    tb.Scroll += BandSlider_Scroll;
-                    Label lbl = new Label();
-                    lbl.Text = currentEq.BandFrequency((uint)i) + " Hz";
-                    lbl.AutoSize = true;
-                    lbl.Location = new System.Drawing.Point(startX + (i * 40) - 5, panel1.Height - 25);
+            for (int i = 0; i < currentEq.BandCount; i++)
+            {
+                TrackBar tb = new TrackBar();
+                tb.Minimum = -20;
+                tb.Maximum = 20;
+                tb.Value = 0;
+                tb.TickFrequency = 5;
+                tb.Orientation = Orientation.Vertical;
+                tb.Height = panel1.Height - 40;
+                tb.Width = 35;
+                tb.Location = new System.Drawing.Point(startX + (i * 40), 5);
+                tb.Scroll += BandSlider_Scroll;
+                Label lbl = new Label();
+                lbl.Text = currentEq.BandFrequency((uint)i) + " Hz";
+                lbl.AutoSize = true;
+                lbl.Location = new System.Drawing.Point(startX + (i * 40) - 5, panel1.Height - 25);
                 panel1.Controls.Add(tb);
                 panel1.Controls.Add(lbl);
                 bandSliders[i] = tb;
             }
         }
-
-        
         private void LoadPresets()
         {
             cmbPresets.Items.Add("Классика");
@@ -148,6 +165,58 @@ namespace Player_Danilova
         {
             this.Close();
         }
+        private void LoadEqualizerSettings()
+        {
+            string filePath = "eq_settings.json";
+
+            if (File.Exists(filePath))
+            {
+                try
+                {
+                    string json = File.ReadAllText(filePath);
+                    int[] eqValues = JsonSerializer.Deserialize<int[]>(json);
+                    if (eqValues != null && eqValues.Length == bandSliders.Length)
+                    {
+                        for (int i = 0; i < bandSliders.Length; i++)
+                        {
+                            bandSliders[i].Value = eqValues[i];
+                            currentEq.SetAmp(eqValues[i], (uint)i);
+                        }
+                        mediaPlayer.SetEqualizer(currentEq);
+                    }
+                }
+                catch
+                {
+
+                }
+            }
+        }
+        private void btnSave_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                int[] eqValues = new int[bandSliders.Length];
+
+                for (int i = 0; i < bandSliders.Length; i++)
+                {
+                    eqValues[i] = bandSliders[i].Value;
+                }
+                string json = JsonSerializer.Serialize(eqValues);
+                File.WriteAllText("eq_settings.json", json);
+                MessageBox.Show("Настройки эквалайзера успешно сохранены!", "Успех", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Ошибка при сохранении: {ex.Message}", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void pictureBox3_Click(object sender, EventArgs e)
+        {
+
+        }
     }
-}
+    }
+
+    
 
