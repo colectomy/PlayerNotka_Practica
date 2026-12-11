@@ -20,17 +20,18 @@ namespace Player_Danilova
     {
         private LibVLC libVLC;
         private MediaPlayer mediaPlayer;
+        private ToolTip timelineToolTip = new ToolTip();
         private Media currentMedia;
         public List<string> _currentPlaylist = new List<string>();
         public List<string> _allTracks = new List<string>();
         private List<string> playlist = new List<string>();
         private int currentIndex = -1;
 
+
         private bool isMuted = false;
         private int previousVolume = 80;
         private bool isDraggingTrackbar = false;
         private bool isShuffled = false;
-        private ToolTip timelineToolTip = new ToolTip();
         public int SleepTimeSeconds = 0;
         public bool IsCompactMode = false;
         private int targetVolume = 80;
@@ -49,6 +50,8 @@ namespace Player_Danilova
             this.Opacity = AppSettings.GlobalOpacity;
             this.Text = "PlayerNotka";
 
+            trackBarProgress.MouseMove += trackBarProgress_MouseMove;
+            trackBarProgress.MouseLeave += trackBarProgress_MouseLeave;
 
             trackVolume.Minimum = 0;
             trackVolume.Maximum = 100;
@@ -248,7 +251,7 @@ namespace Player_Danilova
             {
                 targetVolume = trackVolume.Value;
                 isFadingOut = false;
-                mediaPlayer.Volume = 0;
+                mediaPlayer.Volume = 0; 
                 fade_Timer.Start();
                 mediaPlayer.Play();
             }
@@ -331,7 +334,7 @@ namespace Player_Danilova
             mediaPlayer.SetRate(speed);
         }
 
-        private string FormatTime(long ms)
+        public string FormatTime(long ms)
         {
             if (ms < 0) return "00:00";
             TimeSpan t = TimeSpan.FromMilliseconds(ms);
@@ -511,12 +514,11 @@ namespace Player_Danilova
         {
             if (mediaPlayer == null || mediaPlayer.Length <= 0) return;
             int value = (int)((double)e.X / trackBarProgress.Width * trackBarProgress.Maximum);
-            if (value < 0) value = 0;
+            if (value < trackBarProgress.Minimum) value = trackBarProgress.Minimum;
             if (value > trackBarProgress.Maximum) value = trackBarProgress.Maximum;
             long timeMs = (long)((double)value / trackBarProgress.Maximum * mediaPlayer.Length);
             timelineToolTip.Show(FormatTime(timeMs), trackBarProgress, e.X, e.Y - 25, 1500);
         }
-
         private void trackBarProgress_MouseLeave(object sender, EventArgs e)
         {
             timelineToolTip.Hide(trackBarProgress);
@@ -530,7 +532,7 @@ namespace Player_Danilova
             {
                 if (mediaPlayer.Volume > 0)
                 {
-                    mediaPlayer.Volume -= 5;
+                    mediaPlayer.Volume -= 10; 
                 }
                 else
                 {
@@ -542,7 +544,7 @@ namespace Player_Danilova
             {
                 if (mediaPlayer.Volume < targetVolume)
                 {
-                    mediaPlayer.Volume += 5;
+                    mediaPlayer.Volume += 10;
                 }
                 else
                 {

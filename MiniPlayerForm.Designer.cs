@@ -45,6 +45,7 @@
             this.chkShuffleMini = new System.Windows.Forms.CheckBox();
             this.btnNextMini = new System.Windows.Forms.Button();
             this.miniUpdateTimer = new System.Windows.Forms.Timer(this.components);
+            this.miniTimelineToolTip = new System.Windows.Forms.ToolTip(this.components);
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.videoViewMini)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.trackVolumeMini)).BeginInit();
@@ -134,6 +135,8 @@
             this.trackBarMini.TickFrequency = 100;
             this.trackBarMini.TickStyle = System.Windows.Forms.TickStyle.None;
             this.trackBarMini.Scroll += new System.EventHandler(this.trackBarMini_Scroll);
+            this.trackBarMini.MouseLeave += new System.EventHandler(this.trackBarMini_MouseLeave);
+            this.trackBarMini.MouseMove += new System.Windows.Forms.MouseEventHandler(this.trackBarMini_MouseMove);
             // 
             // lblTrackNameMini
             // 
@@ -256,6 +259,10 @@
             this.miniUpdateTimer.Interval = 1000;
             this.miniUpdateTimer.Tick += new System.EventHandler(this.miniUpdateTimer_Tick);
             // 
+            // miniTimelineToolTip
+            // 
+            this.miniTimelineToolTip.Popup += new System.Windows.Forms.PopupEventHandler(this.miniTimelineToolTip_Popup);
+            // 
             // MiniPlayerForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -304,5 +311,6 @@
         private System.Windows.Forms.CheckBox chkShuffleMini;
         private System.Windows.Forms.Button btnNextMini;
         private System.Windows.Forms.Timer miniUpdateTimer;
+        private System.Windows.Forms.ToolTip miniTimelineToolTip;
     }
 }

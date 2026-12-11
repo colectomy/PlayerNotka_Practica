@@ -51,6 +51,7 @@ namespace Player_Danilova
             this.btnStepForward = new System.Windows.Forms.Button();
             this.btnStepBackward = new System.Windows.Forms.Button();
             this.fade_Timer = new System.Windows.Forms.Timer(this.components);
+            this.toolTip = new System.Windows.Forms.ToolTip(this.components);
             ((System.ComponentModel.ISupportInitialize)(this.videoView1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.trackVolume)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.trackBarProgress)).BeginInit();
@@ -437,7 +438,7 @@ namespace Player_Danilova
             // 
             // fade_Timer
             // 
-            this.fade_Timer.Interval = 50;
+            this.fade_Timer.Interval = 20;
             this.fade_Timer.Tick += new System.EventHandler(this.fade_Timer_Tick);
             // 
             // PlayerNotka
@@ -517,5 +518,6 @@ namespace Player_Danilova
         public System.Windows.Forms.Button btnStepBackward;
         private System.Windows.Forms.Timer fade_Timer;
         public System.Windows.Forms.CheckBox cmbRepeat;
+        private System.Windows.Forms.ToolTip toolTip;
     }
 }

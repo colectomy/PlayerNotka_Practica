@@ -22,6 +22,8 @@ namespace Player_Danilova
         {
             InitializeComponent();
             mainForm = main;
+            trackBarMini.MouseMove += trackBarMini_MouseMove;
+            trackBarMini.MouseLeave += trackBarMini_MouseLeave;
             this.TopMost = true;
             mediaPlayer = main.GetMediaPlayer();
             main.videoView1.MediaPlayer = null;
@@ -186,6 +188,27 @@ namespace Player_Danilova
             {
                 mainForm.cmbRepeat.Checked = cmbRepeatMini.Checked;
             }
+        }
+
+        private void miniTimelineToolTip_Popup(object sender, PopupEventArgs e)
+        {
+
+        }
+
+        private void trackBarMini_MouseMove(object sender, MouseEventArgs e)
+         {
+                if (mediaPlayer == null || mediaPlayer.Length <= 0) return;
+                int value = (int)((double)e.X / trackBarMini.Width * trackBarMini.Maximum);
+                if (value < trackBarMini.Minimum) value = trackBarMini.Minimum;
+                if (value > trackBarMini.Maximum) value = trackBarMini.Maximum;
+                long timeMs = (long)((double)value / trackBarMini.Maximum * mediaPlayer.Length);
+                string timeText = mainForm.FormatTime(timeMs);
+            miniTimelineToolTip.Show(timeText, trackBarMini, e.X, e.Y - 25, 1500);
+        }
+
+        private void trackBarMini_MouseLeave(object sender, EventArgs e)
+        {
+            miniTimelineToolTip.Hide(trackBarMini);
         }
     }
 }
