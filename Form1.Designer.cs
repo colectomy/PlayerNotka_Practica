@@ -40,18 +40,17 @@ namespace Player_Danilova
             this.Volume = new System.Windows.Forms.Label();
             this.trackBarProgress = new System.Windows.Forms.TrackBar();
             this.trackProgress = new System.Windows.Forms.Button();
-            this.timerVisualizer = new System.Windows.Forms.Timer(this.components);
             this.lblSleepTime = new System.Windows.Forms.Label();
             this.sleepTimer = new System.Windows.Forms.Timer(this.components);
             this.updateTimer = new System.Windows.Forms.Timer(this.components);
             this.btnInfo = new System.Windows.Forms.Button();
             this.timer_Progress_ = new System.Windows.Forms.Timer(this.components);
             this.videoView2 = new LibVLCSharp.WinForms.VideoView();
-            this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.btnStepForward = new System.Windows.Forms.Button();
             this.btnStepBackward = new System.Windows.Forms.Button();
             this.fade_Timer = new System.Windows.Forms.Timer(this.components);
             this.toolTip = new System.Windows.Forms.ToolTip(this.components);
+            this.pictureBox1 = new System.Windows.Forms.PictureBox();
             ((System.ComponentModel.ISupportInitialize)(this.videoView1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.trackVolume)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.trackBarProgress)).BeginInit();
@@ -153,10 +152,10 @@ namespace Player_Danilova
             this.videoView1.BackColor = System.Drawing.SystemColors.Control;
             this.videoView1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.videoView1.ForeColor = System.Drawing.Color.Transparent;
-            this.videoView1.Location = new System.Drawing.Point(109, 12);
+            this.videoView1.Location = new System.Drawing.Point(126, 12);
             this.videoView1.MediaPlayer = null;
             this.videoView1.Name = "videoView1";
-            this.videoView1.Size = new System.Drawing.Size(499, 267);
+            this.videoView1.Size = new System.Drawing.Size(463, 267);
             this.videoView1.TabIndex = 18;
             this.videoView1.Text = "Видео";
             this.videoView1.Click += new System.EventHandler(this.videoView1_Click);
@@ -220,7 +219,7 @@ namespace Player_Danilova
             this.lblCurrentTime.BackColor = System.Drawing.Color.White;
             this.lblCurrentTime.Font = new System.Drawing.Font("Cascadia Mono", 9.75F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.lblCurrentTime.ForeColor = System.Drawing.Color.RosyBrown;
-            this.lblCurrentTime.Location = new System.Drawing.Point(109, 300);
+            this.lblCurrentTime.Location = new System.Drawing.Point(123, 300);
             this.lblCurrentTime.Name = "lblCurrentTime";
             this.lblCurrentTime.Size = new System.Drawing.Size(115, 17);
             this.lblCurrentTime.TabIndex = 24;
@@ -235,7 +234,7 @@ namespace Player_Danilova
             this.lblDuration.BackColor = System.Drawing.Color.White;
             this.lblDuration.Font = new System.Drawing.Font("Cascadia Mono", 9.75F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.lblDuration.ForeColor = System.Drawing.Color.RosyBrown;
-            this.lblDuration.Location = new System.Drawing.Point(513, 300);
+            this.lblDuration.Location = new System.Drawing.Point(509, 300);
             this.lblDuration.Name = "lblDuration";
             this.lblDuration.Size = new System.Drawing.Size(104, 17);
             this.lblDuration.TabIndex = 25;
@@ -309,10 +308,10 @@ namespace Player_Danilova
             | System.Windows.Forms.AnchorStyles.Right)));
             this.trackBarProgress.AutoSize = false;
             this.trackBarProgress.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(192)))), ((int)(((byte)(192)))));
-            this.trackBarProgress.Location = new System.Drawing.Point(109, 276);
+            this.trackBarProgress.Location = new System.Drawing.Point(126, 276);
             this.trackBarProgress.Maximum = 1000;
             this.trackBarProgress.Name = "trackBarProgress";
-            this.trackBarProgress.Size = new System.Drawing.Size(499, 25);
+            this.trackBarProgress.Size = new System.Drawing.Size(463, 25);
             this.trackBarProgress.TabIndex = 31;
             this.trackBarProgress.TickFrequency = 100;
             this.trackBarProgress.TickStyle = System.Windows.Forms.TickStyle.None;
@@ -332,10 +331,6 @@ namespace Player_Danilova
             this.trackProgress.Text = "перейти в эквалайзер";
             this.trackProgress.UseVisualStyleBackColor = false;
             this.trackProgress.Click += new System.EventHandler(this.trackProgress_Click);
-            // 
-            // timerVisualizer
-            // 
-            this.timerVisualizer.Tick += new System.EventHandler(this.timerVisualizer_Tick);
             // 
             // lblSleepTime
             // 
@@ -391,21 +386,6 @@ namespace Player_Danilova
             this.videoView2.TabIndex = 37;
             this.videoView2.Click += new System.EventHandler(this.videoView2_Click);
             // 
-            // pictureBox1
-            // 
-            this.pictureBox1.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.pictureBox1.BackColor = System.Drawing.Color.White;
-            this.pictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.pictureBox1.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox1.Image")));
-            this.pictureBox1.Location = new System.Drawing.Point(0, 0);
-            this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(690, 408);
-            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-            this.pictureBox1.TabIndex = 1;
-            this.pictureBox1.TabStop = false;
-            this.pictureBox1.Click += new System.EventHandler(this.pictureBox1_Click);
-            // 
             // btnStepForward
             // 
             this.btnStepForward.BackColor = System.Drawing.Color.White;
@@ -441,15 +421,33 @@ namespace Player_Danilova
             this.fade_Timer.Interval = 20;
             this.fade_Timer.Tick += new System.EventHandler(this.fade_Timer_Tick);
             // 
+            // pictureBox1
+            // 
+            this.pictureBox1.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.pictureBox1.BackColor = System.Drawing.Color.White;
+            this.pictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.pictureBox1.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox1.Image")));
+            this.pictureBox1.Location = new System.Drawing.Point(0, 0);
+            this.pictureBox1.Name = "pictureBox1";
+            this.pictureBox1.Size = new System.Drawing.Size(690, 408);
+            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.pictureBox1.TabIndex = 1;
+            this.pictureBox1.TabStop = false;
+            this.pictureBox1.Click += new System.EventHandler(this.pictureBox1_Click);
+            // 
             // PlayerNotka
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(192)))), ((int)(((byte)(192)))));
             this.ClientSize = new System.Drawing.Size(690, 408);
+            this.Controls.Add(this.videoView1);
+            this.Controls.Add(this.lblDuration);
+            this.Controls.Add(this.lblCurrentTime);
+            this.Controls.Add(this.trackBarProgress);
             this.Controls.Add(this.btnStepBackward);
             this.Controls.Add(this.btnStepForward);
-            this.Controls.Add(this.videoView1);
             this.Controls.Add(this.btnInfo);
             this.Controls.Add(this.lblSleepTime);
             this.Controls.Add(this.properties);
@@ -463,20 +461,16 @@ namespace Player_Danilova
             this.Controls.Add(this.cmbSpeed);
             this.Controls.Add(this.chkShuffle);
             this.Controls.Add(this.btnPause);
-            this.Controls.Add(this.lblDuration);
-            this.Controls.Add(this.lblCurrentTime);
-            this.Controls.Add(this.trackBarProgress);
             this.Controls.Add(this.Volume);
             this.Controls.Add(this.trackVolume);
-            this.Controls.Add(this.btnMute);
             this.Controls.Add(this.btnNext);
+            this.Controls.Add(this.btnMute);
             this.Controls.Add(this.pictureBox1);
             this.Font = new System.Drawing.Font("Malgun Gothic", 8.25F);
             this.ForeColor = System.Drawing.Color.White;
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Name = "PlayerNotka";
             this.Text = "PlayerNotka";
-            this.Load += new System.EventHandler(this.PlayerNotka_Load);
             ((System.ComponentModel.ISupportInitialize)(this.videoView1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.trackVolume)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.trackBarProgress)).EndInit();
@@ -503,9 +497,7 @@ namespace Player_Danilova
         private System.Windows.Forms.Button trackProgress;
         private System.Windows.Forms.Label lblSleepTime;
         public System.Windows.Forms.Timer sleepTimer;
-        public System.Windows.Forms.PictureBox pictureBox1;
         public System.Windows.Forms.Button btnInfo;
-        public System.Windows.Forms.Timer timerVisualizer;
         public System.Windows.Forms.Timer updateTimer;
         public System.Windows.Forms.Timer timer_Progress_;
         private LibVLCSharp.WinForms.VideoView videoView2;
@@ -519,5 +511,6 @@ namespace Player_Danilova
         private System.Windows.Forms.Timer fade_Timer;
         public System.Windows.Forms.CheckBox cmbRepeat;
         private System.Windows.Forms.ToolTip toolTip;
+        public System.Windows.Forms.PictureBox pictureBox1;
     }
 }

@@ -15,20 +15,20 @@ using static System.Windows.Forms.Timer;
 
 namespace Player_Danilova
 {
-
     public partial class PlayerNotka : Form
-    {
+    {//переменные для плеера
         private LibVLC libVLC;
         private MediaPlayer mediaPlayer;
         private ToolTip timelineToolTip = new ToolTip();
         private Media currentMedia;
+        //плейлисты
         public List<string> _currentPlaylist = new List<string>();
         public List<string> _allTracks = new List<string>();
         private List<string> playlist = new List<string>();
-        private int currentIndex = -1;
-        private long _timeToRestore = 0;
-        private bool _isChangingSpeed = false;
-
+        //состояние плеера
+        private int currentIndex = -1;//индекс текущего трека
+        private bool _isChangingSpeed = false;// флаг, чтобы избежать конфликтов при смене скорости
+        //настройка звука и интерфейса
         private bool isMuted = false;
         private int previousVolume = 80;
         private bool isDraggingTrackbar = false;
@@ -36,40 +36,41 @@ namespace Player_Danilova
         public int SleepTimeSeconds = 0;
         public bool IsCompactMode = false;
         private int targetVolume = 80;
-        private bool isFadingOut = false;
+        private bool isFadingOut = false;// флаг для плавного затухания звука
 
         public PlayerNotka()
         {
             InitializeComponent();
-
+            // инициализация LibVLC и привязка к videoView1
             Core.Initialize();
             libVLC = new LibVLC();
             mediaPlayer = new MediaPlayer(libVLC);
             videoView1.MediaPlayer = mediaPlayer;
             videoView2.MediaPlayer = null;
-            videoView2.Visible = false;
+            videoView2.Visible = false; // для миниплеера
 
             this.Opacity = AppSettings.GlobalOpacity;
             this.Text = "PlayerNotka";
-
+            // подписка на события для всплывающих подсказок на таймлайне
             trackBarProgress.MouseMove += trackBarProgress_MouseMove;
             trackBarProgress.MouseLeave += trackBarProgress_MouseLeave;
-
+            //настройка громкости 
             trackVolume.Minimum = 0;
             trackVolume.Maximum = 100;
             trackVolume.Value = 80;
             mediaPlayer.Volume = 80;
 
             cmbSpeed.Items.Clear();
-            cmbSpeed.Items.AddRange(new object[] { "0.5", "0.75", "1.0", "1.25", "1.5", "2.0" });
+            cmbSpeed.Items.AddRange(new object[] { "0.5", "0.75", "1.0", "1.25", "1.5", "2.0" }); // скорость
             cmbSpeed.SelectedIndex = 2;
+            //настройка таймера для затухания/появления звука
             fade_Timer.Interval = 50;
             fade_Timer.Tick += fade_Timer_Tick;
-            mediaPlayer.EndReached += MediaPlayer_EndReached;
+            mediaPlayer.EndReached += MediaPlayer_EndReached;//конец трека
         }
 
         private async void PlayCurrent()
-        {
+        { // проверка, что плейлист не пуст
             if (playlist == null || playlist.Count == 0) return;
             if (currentIndex < 0 || currentIndex >= playlist.Count) return;
 
@@ -83,13 +84,14 @@ namespace Player_Danilova
             try
             {
                 mediaPlayer.Stop();
-
+                // создаем новый Media объект для файла
                 currentMedia?.Dispose();
                 currentMedia = new Media(libVLC, filePath, FromType.FromPath);
-                await currentMedia.Parse();
-
+                await currentMedia.Parse();// парсинг метаданных
+                // получение название трека из имени файла
                 string title = Path.GetFileNameWithoutExtension(filePath);
                 lblTrackName.Text = title;
+                // передача названия в мини-плеер, если он открыт
                 foreach (Form f in Application.OpenForms)
                 {
                     if (f is MiniPlayerForm mini)
@@ -97,12 +99,12 @@ namespace Player_Danilova
                         mini.UpdateTrackName(title);
                     }
                 }
-
+                //облога
                 Image coverImage = null;
                 string artworkPath = currentMedia.Meta(MetadataType.ArtworkURL);
                 string ext = Path.GetExtension(filePath).ToLower();
                 bool isVideo = ext == ".mp4" || ext == ".avi" || ext == ".mkv" || ext == ".mov";
-
+                //ищем облогу из  метаданных
                 if (!string.IsNullOrEmpty(artworkPath) && File.Exists(artworkPath))
                 {
                     coverImage = Image.FromFile(artworkPath);
@@ -118,46 +120,52 @@ namespace Player_Danilova
 
                 if (isVideo)
                 {
+                    videoView1.Visible = true;
+                    videoView1.MediaPlayer = mediaPlayer;
                     videoView1.BackgroundImage = null;
                     foreach (Form f in Application.OpenForms)
                     {
-                        if (f is MiniPlayerForm mini)
-                        {
-                            mini.ClearCover();
-                        }
+                        if (f is MiniPlayerForm mini) { mini.ClearCover(); }
                     }
                 }
                 else
                 {
+                    videoView1.Visible = true;
+                    videoView1.MediaPlayer = mediaPlayer;
                     if (coverImage != null)
                     {
                         videoView1.BackgroundImage = coverImage;
                         videoView1.BackgroundImageLayout = ImageLayout.Zoom;
-
-                        foreach (Form f in Application.OpenForms)
+                    }
+                    else
+                    {
+                        string defaultCoverPath = Path.Combine(Application.StartupPath, "default.jpg");//если нет облоги
+                        if (File.Exists(defaultCoverPath))
                         {
-                            if (f is MiniPlayerForm mini)
-                            {
-                                mini.UpdateCover(coverImage);
-                            }
+                            videoView1.BackgroundImage = Image.FromFile(defaultCoverPath);
+                            videoView1.BackgroundImageLayout = ImageLayout.Zoom;
+                        }
+                        else
+                        {
+                            videoView1.BackgroundImage = null;//ес нет этой фотки то черный фон
+                        }
+                    }
+                    foreach (Form f in Application.OpenForms)
+                    {
+                        if (f is MiniPlayerForm mini)
+                        {
+                            if (videoView1.BackgroundImage != null)//отправляем облогу в миниплеер
+                                mini.UpdateCover(videoView1.BackgroundImage);
                         }
                     }
                 }
-
+                // сброс времени и настройка громкости перед стартом
                 lblCurrentTime.Text = "00:00";
                 lblDuration.Text = "00:00";
                 targetVolume = trackVolume.Value;
                 mediaPlayer.Volume = 0;
                 isFadingOut = false;
-                fade_Timer.Start();
-
-                bool isMiniOpen = Application.OpenForms.OfType<MiniPlayerForm>().Any();
-                if (!isMiniOpen)
-                {
-                    videoView1.MediaPlayer = null;
-                    videoView1.MediaPlayer = mediaPlayer;
-                    Application.DoEvents();
-                }
+                fade_Timer.Start(); //плавное увеличение громкости
                 if (cmbSpeed.SelectedItem != null)
                 {
                     float speed = float.Parse(cmbSpeed.SelectedItem.ToString(),
@@ -174,7 +182,7 @@ namespace Player_Danilova
                 MessageBox.Show("Ошибка воспроизведения: " + ex.Message);
             }
         }
-
+        // восстановление видео-окна (из миниформата)
         public void RestoreVideo()
         {
             videoView1.MediaPlayer = null;
@@ -183,11 +191,10 @@ namespace Player_Danilova
             videoView1.Visible = true;
             videoView1.BringToFront();
         }
-
         private void MediaPlayer_EndReached(object sender, EventArgs e)
         {
             if (_isChangingSpeed) return;
-
+            // выполняется в основном потоке, чтобы избежать ошибок с UI
             this.BeginInvoke(new Action(() =>
             {
                 if (IsRepeatEnabled) PlayCurrent();
@@ -241,7 +248,7 @@ namespace Player_Danilova
             }
         }
 
-        public MediaPlayer GetMediaPlayer()
+        public MediaPlayer GetMediaPlayer()// Получение текущего MediaPlayer
         {
             return mediaPlayer;
         }
@@ -322,7 +329,6 @@ namespace Player_Danilova
                 trackVolume.Value = previousVolume;
             }
         }
-
         private void trackVolume_Scroll(object sender, EventArgs e)
         {
             if (mediaPlayer != null)
@@ -334,7 +340,6 @@ namespace Player_Danilova
                 mediaPlayer.Mute = false;
             }
         }
-
         private async void cmbSpeed_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (mediaPlayer == null || cmbSpeed.SelectedItem == null || currentMedia == null) return;
@@ -346,7 +351,7 @@ namespace Player_Danilova
                 mediaPlayer.SetRate(newSpeed);
                 return;
             }
-            mediaPlayer.Pause();
+            mediaPlayer.Pause();// перезапуск для применения скорости
             mediaPlayer.SetRate(newSpeed);
             await Task.Delay(30);
             mediaPlayer.Play();
@@ -361,7 +366,7 @@ namespace Player_Danilova
                 : $"{t.Minutes:D2}:{t.Seconds:D2}";
         }
 
-        private void timer_Progress_Tick(object sender, EventArgs e)
+        private void timer_Progress_Tick(object sender, EventArgs e)// таймер обновления прогресса воспроизведения
         {
             if (mediaPlayer == null || !mediaPlayer.IsPlaying) return;
 
@@ -382,7 +387,7 @@ namespace Player_Danilova
                 }
             }
         }
-
+        //флаги для определения, тащит ли пользователь ползунок
         private void trackBarProgress_MouseDown(object sender, MouseEventArgs e) => isDraggingTrackbar = true;
         private void trackBarProgress_MouseUp(object sender, MouseEventArgs e) => isDraggingTrackbar = false;
 
@@ -456,12 +461,10 @@ namespace Player_Danilova
                     "Информация о треке");
             }
         }
-
         private void chkShuffle_CheckedChanged(object sender, EventArgs e)
         {
             isShuffled = chkShuffle.Checked;
         }
-
         private void sleepTimer_Tick_1(object sender, EventArgs e)
         {
             if (SleepTimeSeconds > 0)
@@ -478,8 +481,7 @@ namespace Player_Danilova
                 }
             }
         }
-
-        protected override void OnFormClosing(FormClosingEventArgs e)
+        protected override void OnFormClosing(FormClosingEventArgs e) //освобождение ресурсов при закрытии формы
         {
             mediaPlayer?.Stop();
             mediaPlayer?.Dispose();
@@ -487,13 +489,11 @@ namespace Player_Danilova
             currentMedia?.Dispose();
             base.OnFormClosing(e);
         }
-
-        private void PlayerNotka_Load(object sender, EventArgs e) { }
         public void cmbRepeat_CheckedChanged(object sender, EventArgs e)
         {
             if (cmbRepeat.Checked) PlayCurrent();
         }
-        private void lblCurrentTime_Click(object sender, EventArgs e) { }
+        private void lblCurrentTime_Click(object sender, EventArgs e) { }//заглушки
         private void lblDuration_Click(object sender, EventArgs e) { }
         private void lblSleepTime_Click(object sender, EventArgs e) { }
         private void lblTrackName_Click(object sender, EventArgs e) { }
@@ -501,12 +501,10 @@ namespace Player_Danilova
         private void pictureBox1_Click(object sender, EventArgs e) { }
         private void PlayNext(object sender, EventArgs e) { }
         private void PlayPrevious(object sender, EventArgs e) { }
-        private void timerVisualizer_Tick(object sender, EventArgs e) { }
         private void updateTimer_Tick(object sender, EventArgs e) { }
         public void videoView1_Click(object sender, EventArgs e) { }
         private void videoView2_Click(object sender, EventArgs e) { }
         private void Volume_Click(object sender, EventArgs e) { }
-
         private void btnStepBackward_Click(object sender, EventArgs e)
         {
             if (mediaPlayer != null && mediaPlayer.IsPlaying)
@@ -516,7 +514,6 @@ namespace Player_Danilova
                 mediaPlayer.Time = newTime;
             }
         }
-
         private void btnStepForward_Click(object sender, EventArgs e)
         {
             if (mediaPlayer != null && mediaPlayer.IsPlaying)
@@ -526,8 +523,7 @@ namespace Player_Danilova
                 mediaPlayer.Time = newTime;
             }
         }
-
-        private void trackBarProgress_MouseMove(object sender, MouseEventArgs e)
+        private void trackBarProgress_MouseMove(object sender, MouseEventArgs e)//показ времени при изменении ползунка
         {
             if (mediaPlayer == null || mediaPlayer.Length <= 0) return;
             int value = (int)((double)e.X / trackBarProgress.Width * trackBarProgress.Maximum);
@@ -548,7 +544,7 @@ namespace Player_Danilova
                     btnPause_Click(null, null);
                 else
                     Play_Click(null, null);
-                return true; 
+                return true;
             }
 
             if (keyData == Keys.Right)
