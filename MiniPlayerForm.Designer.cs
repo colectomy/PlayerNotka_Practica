@@ -46,6 +46,7 @@
             this.btnNextMini = new System.Windows.Forms.Button();
             this.miniUpdateTimer = new System.Windows.Forms.Timer(this.components);
             this.miniTimelineToolTip = new System.Windows.Forms.ToolTip(this.components);
+            this.chkAlwaysOnTop = new System.Windows.Forms.CheckBox();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.videoViewMini)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.trackVolumeMini)).BeginInit();
@@ -263,11 +264,26 @@
             // 
             this.miniTimelineToolTip.Popup += new System.Windows.Forms.PopupEventHandler(this.miniTimelineToolTip_Popup);
             // 
+            // chkAlwaysOnTop
+            // 
+            this.chkAlwaysOnTop.BackColor = System.Drawing.Color.White;
+            this.chkAlwaysOnTop.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
+            this.chkAlwaysOnTop.Font = new System.Drawing.Font("Cascadia Mono", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.chkAlwaysOnTop.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(192)))), ((int)(((byte)(192)))));
+            this.chkAlwaysOnTop.Location = new System.Drawing.Point(5, 171);
+            this.chkAlwaysOnTop.Name = "chkAlwaysOnTop";
+            this.chkAlwaysOnTop.Size = new System.Drawing.Size(42, 30);
+            this.chkAlwaysOnTop.TabIndex = 51;
+            this.chkAlwaysOnTop.Text = "🗗";
+            this.chkAlwaysOnTop.UseVisualStyleBackColor = false;
+            this.chkAlwaysOnTop.CheckedChanged += new System.EventHandler(this.chkAlwaysOnTop_CheckedChanged);
+            // 
             // MiniPlayerForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(362, 207);
+            this.Controls.Add(this.chkAlwaysOnTop);
             this.Controls.Add(this.videoViewMini);
             this.Controls.Add(this.lblTrackNameMini);
             this.Controls.Add(this.btnOpenMini);
@@ -312,5 +328,6 @@
         private System.Windows.Forms.Button btnNextMini;
         private System.Windows.Forms.Timer miniUpdateTimer;
         private System.Windows.Forms.ToolTip miniTimelineToolTip;
+        private System.Windows.Forms.CheckBox chkAlwaysOnTop;
     }
 }

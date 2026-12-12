@@ -26,7 +26,8 @@ namespace Player_Danilova
         public List<string> _allTracks = new List<string>();
         private List<string> playlist = new List<string>();
         private int currentIndex = -1;
-
+        private long _timeToRestore = 0;
+        private bool _isChangingSpeed = false;
 
         private bool isMuted = false;
         private int previousVolume = 80;
@@ -40,6 +41,7 @@ namespace Player_Danilova
         public PlayerNotka()
         {
             InitializeComponent();
+
             Core.Initialize();
             libVLC = new LibVLC();
             mediaPlayer = new MediaPlayer(libVLC);
@@ -57,7 +59,6 @@ namespace Player_Danilova
             trackVolume.Maximum = 100;
             trackVolume.Value = 80;
             mediaPlayer.Volume = 80;
-
 
             cmbSpeed.Items.Clear();
             cmbSpeed.Items.AddRange(new object[] { "0.5", "0.75", "1.0", "1.25", "1.5", "2.0" });
@@ -96,9 +97,9 @@ namespace Player_Danilova
                         mini.UpdateTrackName(title);
                     }
                 }
+
                 Image coverImage = null;
                 string artworkPath = currentMedia.Meta(MetadataType.ArtworkURL);
-
                 string ext = Path.GetExtension(filePath).ToLower();
                 bool isVideo = ext == ".mp4" || ext == ".avi" || ext == ".mkv" || ext == ".mov";
 
@@ -114,6 +115,7 @@ namespace Player_Danilova
                         coverImage = Image.FromFile(defaultCoverPath);
                     }
                 }
+
                 if (isVideo)
                 {
                     videoView1.BackgroundImage = null;
@@ -141,18 +143,26 @@ namespace Player_Danilova
                         }
                     }
                 }
+
                 lblCurrentTime.Text = "00:00";
                 lblDuration.Text = "00:00";
                 targetVolume = trackVolume.Value;
                 mediaPlayer.Volume = 0;
                 isFadingOut = false;
                 fade_Timer.Start();
+
                 bool isMiniOpen = Application.OpenForms.OfType<MiniPlayerForm>().Any();
                 if (!isMiniOpen)
                 {
                     videoView1.MediaPlayer = null;
                     videoView1.MediaPlayer = mediaPlayer;
                     Application.DoEvents();
+                }
+                if (cmbSpeed.SelectedItem != null)
+                {
+                    float speed = float.Parse(cmbSpeed.SelectedItem.ToString(),
+                        System.Globalization.CultureInfo.InvariantCulture);
+                    mediaPlayer.SetRate(speed);
                 }
                 mediaPlayer.Play(currentMedia);
 
@@ -171,28 +181,25 @@ namespace Player_Danilova
             videoView1.MediaPlayer = mediaPlayer;
             videoView1.BackgroundImage = null;
             videoView1.Visible = true;
-            videoView1.BringToFront(); 
+            videoView1.BringToFront();
         }
 
         private void MediaPlayer_EndReached(object sender, EventArgs e)
         {
+            if (_isChangingSpeed) return;
+
             this.BeginInvoke(new Action(() =>
             {
-                if (IsRepeatEnabled)
-                {
-                    PlayCurrent();
-                }
+                if (IsRepeatEnabled) PlayCurrent();
                 else
                 {
                     currentIndex++;
-                    if (currentIndex >= playlist.Count)
-                    {
-                        currentIndex = 0;
-                    }
+                    if (currentIndex >= playlist.Count) currentIndex = 0;
                     PlayCurrent();
                 }
             }));
         }
+
         public bool IsRepeatEnabled
         {
             get
@@ -204,6 +211,7 @@ namespace Player_Danilova
                 return cmbRepeat.Checked;
             }
         }
+
         public void LoadPlaylist(List<string> tracks)
         {
             playlist.Clear();
@@ -232,10 +240,12 @@ namespace Player_Danilova
                 }
             }
         }
+
         public MediaPlayer GetMediaPlayer()
         {
             return mediaPlayer;
         }
+
         private void Play_Click(object sender, EventArgs e)
         {
             if (mediaPlayer.Media == null)
@@ -251,11 +261,12 @@ namespace Player_Danilova
             {
                 targetVolume = trackVolume.Value;
                 isFadingOut = false;
-                mediaPlayer.Volume = 0; 
+                mediaPlayer.Volume = 0;
                 fade_Timer.Start();
                 mediaPlayer.Play();
             }
         }
+
         private void btnPause_Click(object sender, EventArgs e)
         {
             if (mediaPlayer.IsPlaying)
@@ -316,22 +327,29 @@ namespace Player_Danilova
         {
             if (mediaPlayer != null)
             {
-                fade_Timer.Stop(); 
+                fade_Timer.Stop();
                 mediaPlayer.Volume = trackVolume.Value;
-                targetVolume = trackVolume.Value; 
+                targetVolume = trackVolume.Value;
                 isMuted = false;
                 mediaPlayer.Mute = false;
             }
         }
 
-        private void cmbSpeed_SelectedIndexChanged(object sender, EventArgs e)
+        private async void cmbSpeed_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (cmbSpeed.SelectedItem == null) return;
+            if (mediaPlayer == null || cmbSpeed.SelectedItem == null || currentMedia == null) return;
 
-            float speed = float.Parse(cmbSpeed.SelectedItem.ToString(),
+            float newSpeed = float.Parse(cmbSpeed.SelectedItem.ToString(),
                 System.Globalization.CultureInfo.InvariantCulture);
-
-            mediaPlayer.SetRate(speed);
+            if (!mediaPlayer.IsPlaying)
+            {
+                mediaPlayer.SetRate(newSpeed);
+                return;
+            }
+            mediaPlayer.Pause();
+            mediaPlayer.SetRate(newSpeed);
+            await Task.Delay(30);
+            mediaPlayer.Play();
         }
 
         public string FormatTime(long ms)
@@ -366,7 +384,6 @@ namespace Player_Danilova
         }
 
         private void trackBarProgress_MouseDown(object sender, MouseEventArgs e) => isDraggingTrackbar = true;
-
         private void trackBarProgress_MouseUp(object sender, MouseEventArgs e) => isDraggingTrackbar = false;
 
         private void trackBarProgress_Scroll(object sender, EventArgs e)
@@ -379,6 +396,7 @@ namespace Player_Danilova
             }
             isDraggingTrackbar = false;
         }
+
         public void SetCompactMode(bool isCompact)
         {
             if (isCompact)
@@ -422,7 +440,6 @@ namespace Player_Danilova
         public async void btnInfo_Click(object sender, EventArgs e)
         {
             if (currentIndex < 0 || currentIndex >= playlist.Count) return;
-
             string filePath = playlist[currentIndex];
 
             using (var media = new Media(libVLC, filePath, FromType.FromPath))
@@ -470,12 +487,12 @@ namespace Player_Danilova
             currentMedia?.Dispose();
             base.OnFormClosing(e);
         }
+
         private void PlayerNotka_Load(object sender, EventArgs e) { }
-       public void cmbRepeat_CheckedChanged(object sender, EventArgs e)
+        public void cmbRepeat_CheckedChanged(object sender, EventArgs e)
         {
             if (cmbRepeat.Checked) PlayCurrent();
         }
-        private void cmbSpeed_SelectedIndexChanged_1(object sender, EventArgs e) { }
         private void lblCurrentTime_Click(object sender, EventArgs e) { }
         private void lblDuration_Click(object sender, EventArgs e) { }
         private void lblSleepTime_Click(object sender, EventArgs e) { }
@@ -494,7 +511,7 @@ namespace Player_Danilova
         {
             if (mediaPlayer != null && mediaPlayer.IsPlaying)
             {
-                long newTime = mediaPlayer.Time - 5000; 
+                long newTime = mediaPlayer.Time - 5000;
                 if (newTime < 0) newTime = 0;
                 mediaPlayer.Time = newTime;
             }
@@ -504,7 +521,7 @@ namespace Player_Danilova
         {
             if (mediaPlayer != null && mediaPlayer.IsPlaying)
             {
-                long newTime = mediaPlayer.Time + 5000; 
+                long newTime = mediaPlayer.Time + 5000;
                 if (newTime > mediaPlayer.Length) newTime = mediaPlayer.Length;
                 mediaPlayer.Time = newTime;
             }
@@ -523,7 +540,78 @@ namespace Player_Danilova
         {
             timelineToolTip.Hide(trackBarProgress);
         }
+        protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+        {
+            if (keyData == Keys.Space)
+            {
+                if (mediaPlayer.IsPlaying)
+                    btnPause_Click(null, null);
+                else
+                    Play_Click(null, null);
+                return true; 
+            }
 
+            if (keyData == Keys.Right)
+            {
+                btnNext_Click(null, null);
+                return true;
+            }
+
+            if (keyData == Keys.Left)
+            {
+                btnPrevious_Click(null, null);
+                return true;
+            }
+
+            if (keyData == Keys.Up)
+            {
+                trackVolume.Value = Math.Min(trackVolume.Maximum, trackVolume.Value + 5);
+                trackVolume_Scroll(null, null);
+                return true;
+            }
+            if (keyData == Keys.Down)
+            {
+                trackVolume.Value = Math.Max(trackVolume.Minimum, trackVolume.Value - 5);
+                trackVolume_Scroll(null, null);
+                return true;
+            }
+
+            if (keyData == Keys.M)
+            {
+                btnMute_Click(null, null);
+                return true;
+            }
+
+            if (keyData == Keys.F)
+            {
+                if (this.WindowState == FormWindowState.Maximized)
+                    this.WindowState = FormWindowState.Normal;
+                else
+                    this.WindowState = FormWindowState.Maximized;
+                return true;
+            }
+            if (keyData == (Keys.Control | Keys.O))
+            {
+                btnOpen_Click(null, null);
+                return true;
+            }
+            if (keyData == (Keys.Control | Keys.S))
+            {
+                properties_Click(null, null);
+                return true;
+            }
+            if (keyData == (Keys.Control | Keys.P))
+            {
+                Playlist_Click(null, null);
+                return true;
+            }
+            if (keyData == (Keys.Control | Keys.E))
+            {
+                trackProgress_Click(null, null);
+                return true;
+            }
+            return base.ProcessCmdKey(ref msg, keyData);
+        }
         private void fade_Timer_Tick(object sender, EventArgs e)
         {
             if (mediaPlayer == null) return;
@@ -532,7 +620,7 @@ namespace Player_Danilova
             {
                 if (mediaPlayer.Volume > 0)
                 {
-                    mediaPlayer.Volume -= 10; 
+                    mediaPlayer.Volume -= 10;
                 }
                 else
                 {
@@ -557,7 +645,7 @@ namespace Player_Danilova
 }
 
 
-   
+
 
 
 

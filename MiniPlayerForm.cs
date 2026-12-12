@@ -22,9 +22,9 @@ namespace Player_Danilova
         {
             InitializeComponent();
             mainForm = main;
+            this.TopMost = true;
             trackBarMini.MouseMove += trackBarMini_MouseMove;
             trackBarMini.MouseLeave += trackBarMini_MouseLeave;
-            this.TopMost = true;
             mediaPlayer = main.GetMediaPlayer();
             main.videoView1.MediaPlayer = null;
             videoViewMini.MediaPlayer = mediaPlayer;
@@ -209,6 +209,49 @@ namespace Player_Danilova
         private void trackBarMini_MouseLeave(object sender, EventArgs e)
         {
             miniTimelineToolTip.Hide(trackBarMini);
+        }
+
+        private void chkAlwaysOnTop_CheckedChanged(object sender, EventArgs e)
+        {
+            this.TopMost = chkAlwaysOnTop.Checked;
+        }
+        protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+        {
+            if (keyData == Keys.Space)
+            {
+                PlayMini_Click(null, null);
+                return true;
+            }
+            if (keyData == Keys.Right)
+            {
+                btnNextMini_Click(null, null);
+                return true;
+            }
+            if (keyData == Keys.Left)
+            {
+                btnPreviousMini_Click(null, null);
+                return true;
+            }
+            if (keyData == Keys.Up)
+            {
+                trackVolumeMini.Value = Math.Min(trackVolumeMini.Maximum, trackVolumeMini.Value + 5);
+                if (mediaPlayer != null) mediaPlayer.Volume = trackVolumeMini.Value;
+                return true;
+            }
+            if (keyData == Keys.Down)
+            {
+                trackVolumeMini.Value = Math.Max(trackVolumeMini.Minimum, trackVolumeMini.Value - 5);
+                if (mediaPlayer != null) mediaPlayer.Volume = trackVolumeMini.Value;
+                return true;
+            }
+
+            if (keyData == Keys.Escape)
+            {
+                propertiesMini_Click(null, null); 
+                return true;
+            }
+
+            return base.ProcessCmdKey(ref msg, keyData);
         }
     }
 }

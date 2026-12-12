@@ -56,8 +56,6 @@ namespace Player_Danilova
             this.Hide();
         }
         }
-
-
         private void pictureBox2_Click(object sender, EventArgs e)
         {
 
@@ -71,7 +69,6 @@ namespace Player_Danilova
                 SetTheme(false); 
             }
         }
-
         private void BlackStyle_CheckedChanged(object sender, EventArgs e)
         {
             if (chkDark.Checked)
@@ -128,9 +125,6 @@ namespace Player_Danilova
 
             this.Refresh();
         }
-
-
-
         private void trackOpacity_Scroll(object sender, EventArgs e)
         {
             double newOpacity = trackOpacity.Value / 100.0;
@@ -141,7 +135,6 @@ namespace Player_Danilova
             }
             this.Opacity = newOpacity;
         }
-
         private void cmbSleepTimer_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (isFormLoading) return;
@@ -167,12 +160,10 @@ namespace Player_Danilova
                 _mainPlayer.sleepTimer.Stop();
             }
         }
-
         private void PropertiesPlayer_Load(object sender, EventArgs e)
         {
 
         }
-
         private void sleepTimer_Tick(object sender, EventArgs e)
         {
 

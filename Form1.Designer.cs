@@ -211,7 +211,7 @@ namespace Player_Danilova
             this.cmbSpeed.Name = "cmbSpeed";
             this.cmbSpeed.Size = new System.Drawing.Size(109, 21);
             this.cmbSpeed.TabIndex = 23;
-            this.cmbSpeed.SelectedIndexChanged += new System.EventHandler(this.cmbSpeed_SelectedIndexChanged_1);
+            this.cmbSpeed.SelectedIndexChanged += new System.EventHandler(this.cmbSpeed_SelectedIndexChanged);
             // 
             // lblCurrentTime
             // 
